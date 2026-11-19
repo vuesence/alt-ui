@@ -63,7 +63,7 @@ button {
   }
 
   &:focus {
-    outline: var(--alt-focus-ring);
+    outline: var(--alt-focus-outline);
     outline-offset: var(--alt-focus-ring-offset);
   }
 
@@ -79,7 +79,7 @@ textarea {
   }
 
   &:focus {
-    outline: var(--alt-focus-ring);
+    outline: var(--alt-focus-outline);
     outline-offset: var(--alt-focus-ring-offset);
   }
 }

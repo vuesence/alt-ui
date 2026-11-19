@@ -148,6 +148,7 @@
 
   /* Focus Ring */
   --alt-focus-ring: 0 0 0 3px var(--alt-c-brand-1-500);
+  --alt-focus-outline: 3px solid var(--alt-c-brand-1-500);
 
   /* Shadows - use light glow for contrast on dark */
   --alt-shadow-1: 0 1px 3px rgba(255, 255, 255, 0.05);

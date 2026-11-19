@@ -32,4 +32,5 @@
 
   /* Focus Ring */
   --alt-focus-ring: 0 0 0 3px var(--alt-c-brand-1-200);
+  --alt-focus-outline: 3px solid var(--alt-c-brand-1-200);
 } 

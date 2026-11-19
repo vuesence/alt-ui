@@ -85,5 +85,6 @@
     
     /* Increase Focus Ring Contrast */
     --alt-focus-ring: 0 0 0 3px var(--alt-c-white);
+    --alt-focus-outline: 3px solid var(--alt-c-white);
   }
 } 

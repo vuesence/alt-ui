@@ -32,6 +32,7 @@
 
   /* Focus Ring - lighter for dark background */
   --alt-focus-ring: 0 0 0 3px var(--alt-c-brand-1-700);
+  --alt-focus-outline: 3px solid var(--alt-c-brand-1-700);
 
   /*
    * Brand shade inversion for dark backgrounds.

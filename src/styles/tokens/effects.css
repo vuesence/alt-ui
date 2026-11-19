@@ -19,7 +19,10 @@
    * FOCUS RING
    * Accessibility focus indicators
    * ============================================ */
+  /* Shadow ring: apply with `box-shadow`. */
   --alt-focus-ring: 0 0 0 3px var(--alt-c-brand-1-200);
+  /* Outline variant: apply with `outline` (a box-shadow value is not valid there). */
+  --alt-focus-outline: 3px solid var(--alt-c-brand-1-200);
   --alt-focus-ring-offset: 2px;
 
   /* ============================================
