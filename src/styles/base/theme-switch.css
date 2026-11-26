@@ -1,0 +1,15 @@
+/**
+ * Theme switch must not animate.
+ *
+ * Every token that carries a colour jumps at once, but components that declare
+ * `transition: border-color …` keep the previous theme's border for the length of
+ * the transition — a light border sits on the new dark surface for a few hundred
+ * milliseconds and reads as a bright flash. `ThemeProvider` adds this class for
+ * the two frames it takes the browser to commit the new tokens, then removes it.
+ */
+.alt-theme-switching,
+.alt-theme-switching *,
+.alt-theme-switching *::before,
+.alt-theme-switching *::after {
+  transition: none !important;
+}

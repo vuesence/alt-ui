@@ -21,6 +21,9 @@ const defaultOptions: ThemeProviderOptions = {
 };
 
 export class ThemeProvider {
+  /** Class that disables transitions while the new theme tokens are committed. */
+  static readonly SWITCH_CLASS = 'alt-theme-switching';
+
   options: ThemeProviderOptions;
   currentTheme: ThemeName;
 
@@ -82,23 +85,35 @@ export class ThemeProvider {
    */
   public applyTheme(theme: ThemeName): void {
     if (!this.options.root) return;
-    
-    // Remove all existing theme data attributes
-    this.options.root.removeAttribute('data-theme');
-    
-    // Apply the new theme
-    if (theme === 'system') {
-      const systemTheme = this.getSystemTheme();
-      this.options.root.setAttribute('data-theme', systemTheme);
-    } else {
-      this.options.root.setAttribute('data-theme', theme);
-    }
-    
+
+    const root = this.options.root;
+    const resolvedTheme = theme === 'system' ? this.getSystemTheme() : theme;
+
+    // Suppress transitions for the two frames needed to commit the new tokens:
+    // components that animate border colours would otherwise keep the previous
+    // theme's border on the new surface and flash.
+    root.classList.add(ThemeProvider.SWITCH_CLASS);
+
+    // One write: removing the attribute first would briefly leave the root
+    // without any theme tokens.
+    root.setAttribute('data-theme', resolvedTheme);
+
     // Store the theme preference
     if (typeof window !== 'undefined') {
       localStorage.setItem(this.options.storageKey!, theme);
+
+      const release = () => root.classList.remove(ThemeProvider.SWITCH_CLASS);
+      if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(release);
+        });
+      } else {
+        window.setTimeout(release, 0);
+      }
+    } else {
+      root.classList.remove(ThemeProvider.SWITCH_CLASS);
     }
-    
+
     this.currentTheme = theme;
   }
 

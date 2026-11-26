@@ -15,6 +15,7 @@ import "./base/fonts.css";
 import "./base/animations.css";
 import "./base/reset.css";
 import "./base/badge.css";
+import "./base/theme-switch.css";
 
 // Import utilities and general styles
 import "./markdown.css";
