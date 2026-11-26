@@ -144,6 +144,8 @@ watch(
         dialogsState.sidePanel.content = null;
         dialogsState.sidePanel.contentProps = {};
       }
+    } else if (!isOpen) {
+      sidePanel.value?.close();
     }
   },
 );
