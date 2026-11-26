@@ -316,6 +316,11 @@ function handleTriggerKeydown(event: KeyboardEvent): void {
     event.preventDefault();
     open();
     nextTick(() => {
+      // A menu panel focuses its first item itself; stealing focus to the panel
+      // container would leave keyboard users unable to reach the items.
+      if (panelRef.value?.querySelector('[data-menu-item="true"]')) {
+        return;
+      }
       panelRef.value?.focus();
     });
     return;

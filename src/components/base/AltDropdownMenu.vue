@@ -3,7 +3,7 @@
  * @component AltDropdownMenu
  * @description Dropdown menu built on AltDropdown with recursive nested panels.
  */
-import { nextTick, ref } from "vue";
+import { nextTick, onUnmounted, ref } from "vue";
 
 import DropdownMenuItemButton from "./DropdownMenuItemButton.vue";
 import AltDropdown from "./AltDropdown.vue";
@@ -120,7 +120,38 @@ const positioning = useDropdownMenuPositioning({
 
 const { getPanelStyle, resetPanelPositions } = positioning;
 
+/** Delay before a flyout collapses or is replaced after the pointer left it. */
+const PATH_CHANGE_DELAY_MS = 150;
+let pathChangeTimer: ReturnType<typeof setTimeout> | null = null;
+
+function cancelScheduledPathChange(): void {
+  if (pathChangeTimer === null) {
+    return;
+  }
+
+  clearTimeout(pathChangeTimer);
+  pathChangeTimer = null;
+}
+
+function schedulePathChange(apply: () => void): void {
+  cancelScheduledPathChange();
+  pathChangeTimer = setTimeout(() => {
+    pathChangeTimer = null;
+    apply();
+  }, PATH_CHANGE_DELAY_MS);
+}
+
+function pathsEqual(left: string[], right: string[]): boolean {
+  return (
+    left.length === right.length &&
+    left.every((value, index) => value === right[index])
+  );
+}
+
+onUnmounted(cancelScheduledPathChange);
+
 function closeMenu(restoreFocus = false): void {
+  cancelScheduledPathChange();
   closeOpenPath();
   dropdownRef.value?.close({ restoreFocus });
 }
@@ -140,11 +171,36 @@ function handleItemPointerEnter(
   parentPath: string[],
 ): void {
   if (hasNestedItems(item)) {
-    openSubmenuForPath(itemPath);
+    if (pathsEqual(itemPath, state.openPath.value)) {
+      cancelScheduledPathChange();
+      return;
+    }
+
+    // Opening the first flyout is immediate; replacing an already open one waits,
+    // because a pointer travelling to it may cross a neighbouring parent.
+    if (state.openPath.value.length === 0) {
+      cancelScheduledPathChange();
+      openSubmenuForPath(itemPath);
+      return;
+    }
+
+    schedulePathChange(() => {
+      openSubmenuForPath(itemPath);
+    });
     return;
   }
 
-  state.openPath.value = normalizeOpenPath(parentPath);
+  const nextPath = normalizeOpenPath(parentPath);
+  // Entering a row of the currently open flyout keeps the chain unchanged: the
+  // flyout stays and any pending change is dropped.
+  if (pathsEqual(nextPath, state.openPath.value)) {
+    cancelScheduledPathChange();
+    return;
+  }
+
+  schedulePathChange(() => {
+    state.openPath.value = nextPath;
+  });
 }
 
 function handleItemFocus(
@@ -152,6 +208,8 @@ function handleItemFocus(
   itemPath: string[],
   parentPath: string[],
 ): void {
+  cancelScheduledPathChange();
+
   if (hasNestedItems(item)) {
     openSubmenuForPath(itemPath);
     return;
@@ -168,6 +226,8 @@ function handleItemClick(
   if (item.type !== "item" || item.disabled) {
     return;
   }
+
+  cancelScheduledPathChange();
 
   if (hasNestedItems(item)) {
     openSubmenuForPath(itemPath);
@@ -188,6 +248,7 @@ function handleOpenChange(nextOpen: boolean): void {
   emit("openChange", nextOpen);
 
   if (!nextOpen) {
+    cancelScheduledPathChange();
     closeOpenPath();
     resetPanelPositions();
     return;
