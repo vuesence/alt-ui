@@ -136,6 +136,24 @@ const COMPONENT_WIRING = [
   },
 ];
 
+/**
+ * Owner-approved exceptions, keyed by `${theme}:${label}`.
+ *
+ * Tertiary text in the dark theme is deliberately dimmer than AA-normal; it
+ * still has to clear AA for large text (3:1). The override is printed in the
+ * report so the ratio stays visible instead of being hidden.
+ */
+const AA_OVERRIDES = new Map([
+  [
+    "dark:text-3 on surface-1",
+    { minRatio: AA_LARGE, reason: "dim tertiary by owner choice" },
+  ],
+  [
+    "dark:text-3 on surface-2",
+    { minRatio: AA_LARGE, reason: "dim tertiary by owner choice" },
+  ],
+]);
+
 function read(relativePath) {
   return readFileSync(resolve(stylesDir, relativePath), "utf8");
 }
@@ -241,7 +259,7 @@ for (const [themeName, declarations] of Object.entries(themes)) {
     `${"pair".padEnd(34)}${"fg".padEnd(10)}${"bg".padEnd(10)}${"ratio".padEnd(8)}result`,
   );
 
-  for (const [label, fgToken, bgToken, min] of PAIRS) {
+  for (const [label, fgToken, bgToken, requiredMin] of PAIRS) {
     const fg = resolveToken(fgToken, declarations);
     const bg = resolveToken(bgToken, declarations);
 
@@ -253,15 +271,20 @@ for (const [themeName, declarations] of Object.entries(themes)) {
       continue;
     }
 
+    const override = AA_OVERRIDES.get(`${themeName}:${label}`);
+    const min = override ? override.minRatio : requiredMin;
     const ratio = contrastRatio(fg, bg);
     const pass = ratio >= min;
     if (!pass) {
       failures += 1;
     }
+    const verdict = pass
+      ? override
+        ? `PASS (override ${override.minRatio}:1 — ${override.reason})`
+        : "PASS"
+      : `FAIL (min ${min})`;
     line(
-      `${label.padEnd(34)}${fg.padEnd(10)}${bg.padEnd(10)}${ratio.toFixed(2).padEnd(8)}${
-        pass ? "PASS" : `FAIL (min ${min})`
-      }`,
+      `${label.padEnd(34)}${fg.padEnd(10)}${bg.padEnd(10)}${ratio.toFixed(2).padEnd(8)}${verdict}`,
     );
   }
 }
@@ -277,6 +300,45 @@ for (const check of COMPONENT_WIRING) {
   } else {
     line(`PASS ${check.file} uses the AA-safe variant tokens`);
   }
+}
+
+line("\nTEXT HIERARCHY");
+line("-".repeat(74));
+for (const [themeName, declarations] of Object.entries(themes)) {
+  const surface = resolveToken("--alt-c-surface-1", declarations);
+  // Emphasis is contrast against the theme surface, not raw luminance: in the
+  // light theme the primary text is the darkest value, in the dark theme the
+  // brightest. Either way ratio(text-1) > ratio(text-2) > ratio(text-3).
+  const levels = ["--alt-c-text-1", "--alt-c-text-2", "--alt-c-text-3"].map(
+    (token) => {
+      const hex = resolveToken(token, declarations);
+      return {
+        token,
+        hex,
+        ratio: hex && surface ? contrastRatio(hex, surface) : null,
+      };
+    },
+  );
+
+  const unresolvable = levels.filter((level) => level.ratio === null);
+  if (unresolvable.length > 0) {
+    failures += 1;
+    line(
+      `FAIL ${themeName}: ${unresolvable.map((level) => level.token).join(", ")} unresolved`,
+    );
+    continue;
+  }
+
+  const [first, second, third] = levels;
+  const ordered = first.ratio > second.ratio && second.ratio > third.ratio;
+  if (!ordered) {
+    failures += 1;
+  }
+  line(
+    `${themeName.padEnd(10)}${levels
+      .map((level) => `${level.token.slice(-1)}=${level.hex} (${level.ratio.toFixed(2)}:1)`)
+      .join("  ")}  ${ordered ? "PASS" : "FAIL (emphasis must fall 1 > 2 > 3)"}`,
+  );
 }
 
 line("");

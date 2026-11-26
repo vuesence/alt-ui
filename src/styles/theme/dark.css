@@ -5,11 +5,13 @@
  * Primitive colors (brand, gray scale) are in colors.css.
  */
 :root[data-theme="dark"] {
-  /* Text Colors - inverted for dark theme */
-  --alt-c-text-1: var(--alt-c-gray-50);
+  /* Text Colors - inverted for dark theme.
+     Owner choice: emphasis falls by shade — gray-300 → gray-400 → gray-500.
+     Tertiary is intentionally dim, below AA for normal text; the contrast gate
+     records it as an explicit override instead of hiding the ratio. */
+  --alt-c-text-1: var(--alt-c-gray-300);
   --alt-c-text-2: var(--alt-c-gray-400);
-  /* Keep tertiary text above WCAG AA on dark surfaces (1-3). */
-  --alt-c-text-3: var(--alt-c-gray-300);
+  --alt-c-text-3: var(--alt-c-gray-500);
 
   /* Surface Colors - inverted layered backgrounds */
   --alt-c-surface-1: var(--alt-c-gray-900);
