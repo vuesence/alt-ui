@@ -223,7 +223,7 @@ defineExpose({ show, close });
                     v-for="action in footerActions"
                     :key="action.label"
                     :class="[
-                      action.variant === 'primary' ? 'primary' : '',
+                      action.variant === 'primary' ? 'primary solid' : '',
                       action.variant === 'secondary' ? 'secondary' : '',
                       action.variant === 'text' ? 'text' : '',
                       action.variant === 'primary' ? '' : 'small',
