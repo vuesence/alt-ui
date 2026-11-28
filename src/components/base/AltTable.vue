@@ -242,16 +242,29 @@ function handleCellPaste(
   background-color: var(--alt-c-surface-2);
 }
 
+/*
+ * Row tints. Dark and contrast palettes invert the -50..-900 ramp, so the
+ * high steps used below in dark resolve to near-white there; tint the surface
+ * with the mid brand shade instead.
+ */
 .base-table tr.warning {
   background-color: var(--alt-c-brand-3-50);
   [data-theme="dark"] & {
-    background-color: var(--alt-c-brand-3-900);
+    background-color: color-mix(
+      in srgb,
+      var(--alt-c-brand-3-500) 18%,
+      var(--alt-c-surface-1)
+    );
   }
 }
 .base-table tr.danger {
   background-color: var(--alt-c-brand-3-200);
   [data-theme="dark"] & {
-    background-color: var(--alt-c-brand-3-800);
+    background-color: color-mix(
+      in srgb,
+      var(--alt-c-brand-3-500) 30%,
+      var(--alt-c-surface-1)
+    );
   }
 }
 
