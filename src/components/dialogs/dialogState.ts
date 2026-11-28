@@ -38,11 +38,25 @@ export interface FormDialogState {
   resolve: ((value: Record<string, string> | null) => void) | null;
 }
 
+export interface SidePanelAction {
+  label: string;
+  variant?: "primary" | "secondary" | "text";
+  onClick?: () => void;
+  /** Close the panel after the click (default true). */
+  closeOnClick?: boolean;
+}
+
 export interface SidePanelOptions {
   width?: string;
   position?: "left" | "right";
   closeOnOverlay?: boolean;
   hideFooter?: boolean;
+  /** Show the close icon in the header (default true). */
+  showClose?: boolean;
+  /** Show a back arrow in the header (default false). */
+  showBack?: boolean;
+  /** Footer actions, right-aligned. A primary action is the last one. */
+  footerActions?: SidePanelAction[];
 }
 
 export interface SidePanelDialogState {

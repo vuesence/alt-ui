@@ -9,7 +9,7 @@ import {
   watch,
 } from "vue";
 import AltButton from "../base/AltButton.vue";
-import type { SidePanelOptions } from "./dialogState";
+import type { SidePanelAction, SidePanelOptions } from "./dialogState";
 import { createFocusTrap, type FocusTrap } from "../../utils/useFocusTrap";
 
 const props = defineProps({
@@ -32,7 +32,24 @@ const panelOptions = ref<SidePanelOptions>({
   position: "right",
   closeOnOverlay: true,
   hideFooter: false,
+  showClose: true,
+  showBack: false,
+  footerActions: [],
 });
+
+const footerActions = computed(() => panelOptions.value.footerActions ?? []);
+const showFooter = computed(
+  () => footerActions.value.length > 0 || panelOptions.value.hideFooter !== true
+);
+const showClose = computed(() => panelOptions.value.showClose !== false);
+const showBack = computed(() => panelOptions.value.showBack === true);
+
+function runAction(action: SidePanelAction): void {
+  action.onClick?.();
+  if (action.closeOnClick !== false) {
+    close();
+  }
+}
 const resolvePromise = ref<((value: void) => void) | null>(null);
 const panelRef = ref<HTMLElement | null>(null);
 let focusTrap: FocusTrap | null = null;
@@ -60,6 +77,9 @@ function show(
     position: options.position || "right",
     closeOnOverlay: options.closeOnOverlay !== false,
     hideFooter: options.hideFooter === true,
+    showClose: options.showClose !== false,
+    showBack: options.showBack === true,
+    footerActions: options.footerActions ?? [],
   };
   isVisible.value = true;
 
@@ -140,14 +160,39 @@ defineExpose({ show, close });
           >
             <header class="panel-header">
               <button
-                class="back-btn"
-                :aria-label="backText"
+                v-if="showBack"
+                class="icon-btn back-btn"
+                :aria-label="backText || closeText"
                 @click="close"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <slot name="header">
+                <h2 class="panel-title">{{ panelTitle }}</h2>
+              </slot>
+              <button
+                v-if="showClose"
+                class="icon-btn close-btn"
+                :aria-label="closeText"
+                @click="close"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -158,10 +203,7 @@ defineExpose({ show, close });
                 >
                   <path d="M18 6L6 18M6 6l12 12" />
                 </svg>
-                {{ backText }}
               </button>
-              <h2 class="panel-title">{{ panelTitle }}</h2>
-              <div class="header-spacer" />
             </header>
 
             <div class="panel-content">
@@ -174,12 +216,29 @@ defineExpose({ show, close });
               <slot v-else />
             </div>
 
-            <footer v-if="!panelOptions.hideFooter" class="panel-footer">
-              <AltButton
-                class="secondary small"
-                :label="closeText"
-                @click="close"
-              />
+            <footer v-if="showFooter" class="panel-footer">
+              <slot name="footer">
+                <template v-if="footerActions.length > 0">
+                  <AltButton
+                    v-for="action in footerActions"
+                    :key="action.label"
+                    :class="[
+                      action.variant === 'primary' ? 'primary' : '',
+                      action.variant === 'secondary' ? 'secondary' : '',
+                      action.variant === 'text' ? 'text' : '',
+                      action.variant === 'primary' ? '' : 'small',
+                    ]"
+                    :label="action.label"
+                    @click="runAction(action)"
+                  />
+                </template>
+                <AltButton
+                  v-else
+                  class="secondary small"
+                  :label="closeText"
+                  @click="close"
+                />
+              </slot>
             </footer>
           </aside>
         </Transition>
@@ -284,13 +343,47 @@ defineExpose({ show, close });
   }
 }
 
-.panel-title {
-  font-size: var(--alt-font-size-3, 18px);
-  font-weight: var(--alt-font-weight-bold, 600);
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--alt-radius-md, 6px);
+  background: transparent;
+  color: var(--alt-c-text-2, #666);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--alt-c-surface-2, #f0f0f0);
   color: var(--alt-c-text-1, #333);
-  margin: 0;
+}
+
+.icon-btn:focus-visible {
+  outline: var(--alt-focus-outline, 3px solid var(--alt-c-brand-1-200));
+  outline-offset: 2px;
+}
+
+.close-btn {
+  margin-left: auto;
+}
+
+.panel-title {
   flex: 1;
-  text-align: center;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--alt-font-size-2, 18px);
+  font-weight: var(--alt-font-weight-semibold, 600);
+  line-height: var(--alt-line-height-1, 1.25);
+  color: var(--alt-c-text-1, #333);
+  text-align: start;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .header-spacer {

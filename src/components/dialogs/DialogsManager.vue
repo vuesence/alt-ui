@@ -24,7 +24,7 @@ defineProps({
   },
   backText: {
     type: String,
-    default: "Back",
+    default: "",
   },
   closeText: {
     type: String,

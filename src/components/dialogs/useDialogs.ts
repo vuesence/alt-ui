@@ -97,6 +97,9 @@ function sidePanel(
       position: options.position || "right",
       closeOnOverlay: options.closeOnOverlay !== false,
       hideFooter: options.hideFooter === true,
+      showClose: options.showClose !== false,
+      showBack: options.showBack === true,
+      footerActions: options.footerActions ?? [],
     };
     dialogsState.sidePanel.resolve = resolve;
     dialogsState.sidePanel.isOpen = true;
