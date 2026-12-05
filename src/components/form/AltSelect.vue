@@ -20,15 +20,25 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
+export interface SelectOptionGroup {
+  label: string;
+  options: SelectOption[];
+}
+
 interface AltSelectProps {
   /**
    * Current selected value
    */
   modelValue?: string | number;
   /**
-   * Array of options to display
+   * Array of flat options to display. Ignored for rendering when `groups` is set,
+   * but kept as a fallback for consumers that do not group.
    */
-  options: SelectOption[];
+  options?: SelectOption[];
+  /**
+   * Optional grouped options rendered as native <optgroup> sections.
+   */
+  groups?: SelectOptionGroup[];
   /**
    * Label text for the select
    */
@@ -45,6 +55,8 @@ interface AltSelectProps {
 
 const props = withDefaults(defineProps<AltSelectProps>(), {
   modelValue: undefined,
+  options: () => [],
+  groups: () => [],
   label: "",
   placeholder: "",
   disabled: false,
@@ -55,12 +67,18 @@ const emit = defineEmits<{
   (e: "change", value: string | number | undefined): void;
 }>();
 
+const allOptions = computed<SelectOption[]>(() =>
+  props.groups.length > 0
+    ? props.groups.flatMap((group) => group.options)
+    : props.options
+);
+
 /**
  * Keep original value types (number/string) instead of leaking native string values.
  */
 const valueMap = computed(() => {
   const map = new Map<string, string | number>();
-  props.options.forEach((option) => {
+  allOptions.value.forEach((option) => {
     map.set(option.value.toString(), option.value);
   });
   return map;
@@ -112,14 +130,32 @@ function handleChange(event: Event): void {
         <option v-if="hasPlaceholder" value="" disabled hidden>
           {{ props.placeholder }}
         </option>
-        <option
-          v-for="option in props.options"
-          :key="option.value.toString()"
-          :value="option.value.toString()"
-          :disabled="option.disabled"
-        >
-          {{ option.label }}
-        </option>
+        <template v-if="props.groups.length > 0">
+          <optgroup
+            v-for="group in props.groups"
+            :key="group.label"
+            :label="group.label"
+          >
+            <option
+              v-for="option in group.options"
+              :key="option.value.toString()"
+              :value="option.value.toString()"
+              :disabled="option.disabled"
+            >
+              {{ option.label }}
+            </option>
+          </optgroup>
+        </template>
+        <template v-else>
+          <option
+            v-for="option in props.options"
+            :key="option.value.toString()"
+            :value="option.value.toString()"
+            :disabled="option.disabled"
+          >
+            {{ option.label }}
+          </option>
+        </template>
       </select>
 
       <span class="alt-select__indicator" aria-hidden="true">
