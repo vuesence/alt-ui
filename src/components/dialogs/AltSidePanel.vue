@@ -102,11 +102,35 @@ function onOverlayClick() {
   }
 }
 
+// A nested layer (FAB popover, recording overlay) owns Escape while it is open:
+// closing the whole panel here would drop the draft the user is still editing.
+function isInsideNestedLayer(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) {
+    return false;
+  }
+
+  const layer = target.closest("[data-nested-layer]");
+
+  return layer !== null && layer !== panelRef.value;
+}
+
 function onKeydown(e: KeyboardEvent) {
   if (e.key === "Escape" && isVisible.value) {
+    if (isInsideNestedLayer(e.target)) {
+      return;
+    }
+
     e.stopPropagation();
     close();
   }
+}
+
+function onOverlayKeydown(e: KeyboardEvent) {
+  if (isInsideNestedLayer(e.target)) {
+    return;
+  }
+
+  close();
 }
 
 onMounted(() => {
@@ -145,7 +169,7 @@ defineExpose({ show, close });
         v-if="isVisible"
         class="side-panel-overlay"
         @click.self="onOverlayClick"
-        @keydown.escape="close"
+        @keydown.escape="onOverlayKeydown"
       >
         <Transition name="side-panel-slide">
           <aside
@@ -416,5 +440,4 @@ defineExpose({ show, close });
     padding: var(--alt-space-3, 12px) var(--alt-space-4, 16px);
   }
 }
-
 </style>
