@@ -107,8 +107,7 @@ const VISIBLE_TOASTS = 4;
 :global([data-sonner-toast] [data-icon]) {
   grid-column: 1;
   grid-row: 1 / span 2;
-  margin-left: var(--alt-space-2);
-  margin-right: var(--alt-space-2);
+  margin-inline: var(--alt-space-2);
   margin-top: 2px;
   flex-shrink: 0;
 }
@@ -124,7 +123,7 @@ const VISIBLE_TOASTS = 4;
   display: flex;
   flex-direction: column;
   gap: var(--alt-space-2);
-  padding-right: var(--alt-space-6);
+  padding-inline-end: var(--alt-space-6);
   min-width: 0;
 }
 
@@ -175,8 +174,8 @@ const VISIBLE_TOASTS = 4;
 :global([data-sonner-toast][data-styled='true'] [data-close-button]) {
   position: absolute;
   top: var(--alt-space-3);
-  right: var(--alt-space-3) !important;
-  left: auto !important;
+  inset-inline-end: var(--alt-space-3) !important;
+  inset-inline-start: auto !important;
   transform: none !important;
   background: transparent !important;
   box-shadow: none !important;

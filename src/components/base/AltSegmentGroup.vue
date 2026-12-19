@@ -53,6 +53,11 @@ function getScrollEl(): HTMLElement | null {
   return segmentRootRef.value;
 }
 
+function isRtlDirection(): boolean {
+  const el = getScrollEl();
+  return el ? getComputedStyle(el).direction === "rtl" : false;
+}
+
 function updateFadeState() {
   if (!props.scrollFade) {
     showFadeLeft.value = false;
@@ -64,9 +69,17 @@ function updateFadeState() {
   if (!el) {
     return;
   }
-  const { scrollLeft, scrollWidth, clientWidth } = el;
-  showFadeLeft.value = scrollLeft > 4;
-  showFadeRight.value = scrollLeft + clientWidth < scrollWidth - 4;
+  const { scrollWidth, clientWidth } = el;
+  const offset = Math.abs(el.scrollLeft);
+  const atStart = offset <= 4;
+  const atEnd = offset + clientWidth >= scrollWidth - 4;
+  if (isRtlDirection()) {
+    showFadeLeft.value = !atEnd;
+    showFadeRight.value = !atStart;
+  } else {
+    showFadeLeft.value = !atStart;
+    showFadeRight.value = !atEnd;
+  }
 }
 
 function setItemRef(element: HTMLButtonElement | null, item: string): void {
@@ -120,15 +133,16 @@ function focusByOffset(currentItem: string, offset: number): void {
 }
 
 function handleItemKeydown(event: KeyboardEvent, item: string): void {
+  const direction = isRtlDirection() ? -1 : 1;
   if (event.key === "ArrowRight" || event.key === "ArrowDown") {
     event.preventDefault();
-    focusByOffset(item, 1);
+    focusByOffset(item, event.key === "ArrowDown" ? 1 : direction);
     return;
   }
 
   if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
     event.preventDefault();
-    focusByOffset(item, -1);
+    focusByOffset(item, event.key === "ArrowUp" ? -1 : -direction);
     return;
   }
 
