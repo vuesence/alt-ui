@@ -72,7 +72,11 @@ function toggleOpen() {
         <div class="summary-title">{{ title }}</div>
       </slot>
     </div>
-    <div class="content-container" :class="{ 'is-open': isOpen }">
+    <div
+      class="content-container"
+      :class="{ 'is-open': isOpen }"
+      :inert="!isOpen"
+    >
       <div class="content-inner">
         <slot>
           <div class="content" v-html="content" />
@@ -163,12 +167,19 @@ function toggleOpen() {
 .content-container {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 300ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  visibility: hidden;
+  transition:
+    grid-template-rows 300ms cubic-bezier(0.4, 0.0, 0.2, 1),
+    visibility 0s linear 300ms;
   overflow: hidden;
   margin-top: 1rem;
 
   &.is-open {
     grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 300ms cubic-bezier(0.4, 0.0, 0.2, 1),
+      visibility 0s linear 0s;
     margin-bottom: 1rem;
   }
 }
