@@ -45,22 +45,22 @@ export default defineComponent({
 
 .theme-toggle-label {
   font-size: var(--alt-font-size-0);
-  color: var(--theme-text-2);
+  color: var(--alt-c-text-2);
 }
 
 .theme-toggle-select {
-  background-color: var(--theme-surface-2);
-  border: 1px solid var(--theme-border);
-  border-radius: var(--theme-radius-base);
+  background-color: var(--alt-c-surface-2);
+  border: 1px solid var(--alt-c-border);
+  border-radius: var(--alt-radius-md);
   padding: 0.25rem 0.5rem;
   font-size: var(--alt-font-size-0);
-  color: var(--theme-text-1);
+  color: var(--alt-c-text-1);
   outline: none;
   cursor: pointer;
 }
 
 .theme-toggle-select:focus {
-  border-color: var(--theme-primary-400);
-  box-shadow: 0 0 0 2px var(--theme-primary-100);
+  border-color: var(--alt-c-brand-1-400);
+  box-shadow: 0 0 0 2px var(--alt-c-brand-1-100);
 }
-</style> 
+</style>

@@ -187,6 +187,7 @@ function click(event: MouseEvent) {
   gap: var(--btn-gap);
   align-items: center;
   justify-content: center;
+  min-height: 24px;
   padding: var(--btn-padding-y) var(--btn-padding-x);
   font-weight: var(--alt-font-weight-medium);
   line-height: 1;
@@ -394,7 +395,7 @@ function click(event: MouseEvent) {
 
 .base-button.success:hover:not(:disabled) {
   background-color: color-mix(in srgb, var(--alt-c-success) 10%, transparent);
-  color: var(--alt-c-success-600, color-mix(in srgb, var(--alt-c-success) 85%, black));
+  color: color-mix(in srgb, var(--alt-c-success) 85%, var(--alt-c-black));
 }
 
 .base-button.success.solid {
@@ -422,7 +423,7 @@ function click(event: MouseEvent) {
 
 .base-button.warning:hover:not(:disabled) {
   background-color: color-mix(in srgb, var(--alt-c-warning) 10%, transparent);
-  color: var(--alt-c-warning-600, color-mix(in srgb, var(--alt-c-warning) 85%, black));
+  color: color-mix(in srgb, var(--alt-c-warning) 85%, var(--alt-c-black));
 }
 
 .base-button.warning.solid {
@@ -450,7 +451,7 @@ function click(event: MouseEvent) {
 
 .base-button.danger:hover:not(:disabled) {
   background-color: color-mix(in srgb, var(--alt-c-danger) 10%, transparent);
-  color: var(--alt-c-danger-600, color-mix(in srgb, var(--alt-c-danger) 85%, black));
+  color: color-mix(in srgb, var(--alt-c-danger) 85%, var(--alt-c-black));
 }
 
 .base-button.danger.solid {
