@@ -173,14 +173,14 @@ const menuItems = [
 }
 
 h1 {
-  font-size: 2rem;
+  font-size: var(--alt-font-size-5);
   font-weight: 600;
   margin-bottom: 2rem;
   color: var(--alt-c-text-1);
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: var(--alt-font-size-4);
   font-weight: 500;
   margin-bottom: 1rem;
   color: var(--alt-c-text-1);

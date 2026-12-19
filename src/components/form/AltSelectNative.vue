@@ -157,7 +157,7 @@ select::picker(select) {
 /* Options styling */
 select option {
   padding: 0.75rem 1rem;
-  font-size: 1.125rem;
+  font-size: var(--alt-font-size-2);
   background: #ffffff;
   color: #475569;
   cursor: pointer;

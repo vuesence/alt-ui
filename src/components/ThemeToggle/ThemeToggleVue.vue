@@ -44,7 +44,7 @@ export default defineComponent({
 }
 
 .theme-toggle-label {
-  font-size: 0.875rem;
+  font-size: var(--alt-font-size-0);
   color: var(--theme-text-2);
 }
 
@@ -53,7 +53,7 @@ export default defineComponent({
   border: 1px solid var(--theme-border);
   border-radius: var(--theme-radius-base);
   padding: 0.25rem 0.5rem;
-  font-size: 0.875rem;
+  font-size: var(--alt-font-size-0);
   color: var(--theme-text-1);
   outline: none;
   cursor: pointer;

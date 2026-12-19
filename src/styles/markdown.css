@@ -293,7 +293,7 @@
     min-width: 100%;
     max-width: 100%;
     table-layout: fixed;
-    font-size: 10px;
+    font-size: var(--alt-font-size-000);
     border-collapse: collapse;
   }
 
