@@ -19,10 +19,12 @@
    * FOCUS RING
    * Accessibility focus indicators
    * ============================================ */
+  /* Focus ring colour is defined per theme; 3:1+ against adjacent surfaces. */
+  --alt-focus-ring-color: #2563eb;
   /* Shadow ring: apply with `box-shadow`. */
-  --alt-focus-ring: 0 0 0 3px var(--alt-c-brand-1-200);
+  --alt-focus-ring: 0 0 0 3px var(--alt-focus-ring-color);
   /* Outline variant: apply with `outline` (a box-shadow value is not valid there). */
-  --alt-focus-outline: 3px solid var(--alt-c-brand-1-200);
+  --alt-focus-outline: 2px solid var(--alt-focus-ring-color);
   --alt-focus-ring-offset: 2px;
 
   /* ============================================

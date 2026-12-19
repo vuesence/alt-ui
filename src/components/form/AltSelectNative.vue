@@ -7,7 +7,7 @@
  * @example
  * <AltSelectNative v-model="country" label="Country" :options="countries" />
  */
-import { computed } from "vue";
+import { computed, useId } from "vue";
 
 export interface SelectOption {
   value: string | number;
@@ -29,6 +29,10 @@ interface AltSelectProps {
    */
   label?: string;
   /**
+   * Accessible name when there is no visible label
+   */
+  ariaLabel?: string;
+  /**
    * Placeholder text when no option is selected
    */
   placeholder?: string;
@@ -41,6 +45,7 @@ interface AltSelectProps {
 const props = withDefaults(defineProps<AltSelectProps>(), {
   modelValue: undefined,
   label: "",
+  ariaLabel: "",
   placeholder: "",
   disabled: false,
 });
@@ -49,6 +54,8 @@ const emit = defineEmits<{
   (e: "update:modelValue", value: string | number | undefined): void;
   (e: "change", value: string | number | undefined): void;
 }>();
+
+const selectId = `alt-select-native-${useId()}`;
 
 const selectedValue = computed({
   get: () => props.modelValue,
@@ -66,11 +73,16 @@ const selectedValue = computed({
       'alt-select--disabled': props.disabled,
     }"
   >
-    <label v-if="props.label" class="alt-select__label">
+    <label v-if="props.label" :for="selectId" class="alt-select__label">
       {{ props.label }}
     </label>
 
-    <select v-model="selectedValue" :disabled="props.disabled">
+    <select
+      :id="selectId"
+      v-model="selectedValue"
+      :disabled="props.disabled"
+      :aria-label="props.label ? undefined : props.ariaLabel || undefined"
+    >
       <option v-if="props.placeholder" value="" disabled hidden>
         {{ props.placeholder }}
       </option>

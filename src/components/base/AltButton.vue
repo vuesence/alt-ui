@@ -199,7 +199,6 @@ function click(event: MouseEvent) {
   border: 1px solid var(--alt-c-border);
   box-shadow: var(--alt-shadow-1);
   border-radius: var(--alt-radius-md);
-  outline: 0;
   width: fit-content;
   transition:
     color var(--alt-duration-fast) var(--alt-ease-in-out),
@@ -521,5 +520,12 @@ function click(event: MouseEvent) {
 
 .spinner--left {
   margin-right: var(--alt-space-1);
+}
+
+/* Keep the focus outline above variant box-shadow declarations. */
+.base-button:focus-visible {
+  outline: var(--alt-focus-outline);
+  outline-offset: var(--alt-focus-ring-offset);
+  box-shadow: var(--alt-focus-ring);
 }
 </style>

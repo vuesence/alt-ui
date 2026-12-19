@@ -12,7 +12,7 @@
  * @example
  * <AltSelect v-model="role" label="Role" :options="roleOptions" placeholder="Select role" />
  */
-import { computed } from "vue";
+import { computed, useId } from "vue";
 
 export interface SelectOption {
   value: string | number;
@@ -44,6 +44,10 @@ interface AltSelectProps {
    */
   label?: string;
   /**
+   * Accessible name when there is no visible label
+   */
+  ariaLabel?: string;
+  /**
    * Placeholder text when no option is selected
    */
   placeholder?: string;
@@ -58,6 +62,7 @@ const props = withDefaults(defineProps<AltSelectProps>(), {
   options: () => [],
   groups: () => [],
   label: "",
+  ariaLabel: "",
   placeholder: "",
   disabled: false,
 });
@@ -66,6 +71,8 @@ const emit = defineEmits<{
   (e: "update:modelValue", value: string | number | undefined): void;
   (e: "change", value: string | number | undefined): void;
 }>();
+
+const selectId = `alt-select-${useId()}`;
 
 const allOptions = computed<SelectOption[]>(() =>
   props.groups.length > 0
@@ -116,15 +123,17 @@ function handleChange(event: Event): void {
       'alt-select--disabled': props.disabled,
     }"
   >
-    <label v-if="props.label" class="alt-select__label">
+    <label v-if="props.label" :for="selectId" class="alt-select__label">
       {{ props.label }}
     </label>
 
     <div class="alt-select__control">
       <select
+        :id="selectId"
         class="alt-select__trigger"
         :value="internalValue"
         :disabled="props.disabled"
+        :aria-label="props.label ? undefined : props.ariaLabel || undefined"
         @change="handleChange"
       >
         <option v-if="hasPlaceholder" value="" disabled hidden>

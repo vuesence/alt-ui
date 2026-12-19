@@ -147,8 +147,13 @@
   --alt-c-active-overlay: rgba(255, 255, 255, 0.12);
 
   /* Focus Ring */
-  --alt-focus-ring: 0 0 0 3px var(--alt-c-brand-1-500);
-  --alt-focus-outline: 3px solid var(--alt-c-brand-1-500);
+  --alt-focus-ring-color: #93c5fd;
+  --alt-focus-ring: 0 0 0 3px var(--alt-focus-ring-color);
+  --alt-focus-outline: 2px solid var(--alt-focus-ring-color);
+
+  /* Brand accent text / control boundary */
+  --alt-c-brand-text: #8ac4ff;
+  --alt-c-border-control: #8a8a8a;
 
   /* Shadows - use light glow for contrast on dark */
   --alt-shadow-1: 0 1px 3px rgba(255, 255, 255, 0.05);

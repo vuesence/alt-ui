@@ -6,12 +6,10 @@
  */
 :root[data-theme="dark"] {
   /* Text Colors - inverted for dark theme.
-     Owner choice: emphasis falls by shade — gray-300 → gray-400 → gray-500.
-     Tertiary is intentionally dim, below AA for normal text; the contrast gate
-     records it as an explicit override instead of hiding the ratio. */
-  --alt-c-text-1: var(--alt-c-gray-300);
-  --alt-c-text-2: var(--alt-c-gray-400);
-  --alt-c-text-3: var(--alt-c-gray-500);
+     Emphasis falls by shade; all three levels stay AA on surface-1..3. */
+  --alt-c-text-1: var(--alt-c-gray-50);
+  --alt-c-text-2: var(--alt-c-gray-300);
+  --alt-c-text-3: #a3b3c7;
 
   /* Surface Colors - inverted layered backgrounds */
   --alt-c-surface-1: var(--alt-c-gray-900);
@@ -33,8 +31,13 @@
   --alt-c-overlay: rgba(0, 0, 0, 0.7);
 
   /* Focus Ring - lighter for dark background */
-  --alt-focus-ring: 0 0 0 3px var(--alt-c-brand-1-700);
-  --alt-focus-outline: 3px solid var(--alt-c-brand-1-700);
+  --alt-focus-ring-color: #93c5fd;
+  --alt-focus-ring: 0 0 0 3px var(--alt-focus-ring-color);
+  --alt-focus-outline: 2px solid var(--alt-focus-ring-color);
+
+  /* Brand accent text / control boundary / allowed-pair tokens */
+  --alt-c-brand-text: #93c5fd;
+  --alt-c-border-control: #8fa3bb;
 
   /*
    * Brand shade inversion for dark backgrounds.

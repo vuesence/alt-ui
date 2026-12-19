@@ -84,7 +84,8 @@
     --alt-shadow-4: none;
     
     /* Increase Focus Ring Contrast */
-    --alt-focus-ring: 0 0 0 3px var(--alt-c-white);
-    --alt-focus-outline: 3px solid var(--alt-c-white);
+    --alt-focus-ring-color: var(--alt-c-white);
+    --alt-focus-ring: 0 0 0 3px var(--alt-focus-ring-color);
+    --alt-focus-outline: 2px solid var(--alt-focus-ring-color);
   }
 } 

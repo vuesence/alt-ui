@@ -52,6 +52,10 @@ interface AltInputProps {
    */
   disabled?: boolean;
   /**
+   * Accessible label for the clear button
+   */
+  clearLabel?: string;
+  /**
    * Show clear button on the right side
    */
   clearable?: boolean;
@@ -66,6 +70,7 @@ const props = withDefaults(defineProps<AltInputProps>(), {
   errorMessage: "",
   required: false,
   disabled: false,
+  clearLabel: "",
   clearable: false,
 });
 
@@ -135,7 +140,7 @@ defineOptions({ inheritAttrs: false });
         v-if="hasClearButton"
         type="button"
         class="clear-btn"
-        aria-label="Clear input"
+        :aria-label="props.clearLabel || 'Clear input'"
         @click="clearInput"
       >
         <AltIcon name="interface/cancel" :size="14" />

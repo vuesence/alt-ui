@@ -144,6 +144,10 @@ const props = withDefaults(defineProps<Props>(), {
     outline: none;
   }
 
+  &:focus-visible {
+    box-shadow: var(--alt-focus-ring);
+  }
+
   &:disabled {
     opacity: var(--alt-c-disabled-opacity);
     cursor: not-allowed;

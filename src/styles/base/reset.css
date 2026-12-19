@@ -8,6 +8,11 @@
 }
 
 
+:focus-visible {
+  outline: var(--alt-focus-outline);
+  outline-offset: var(--alt-focus-ring-offset);
+}
+
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }

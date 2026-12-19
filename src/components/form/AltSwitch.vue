@@ -30,6 +30,10 @@ interface AltSwitchProps {
    */
   label?: string;
   /**
+   * Accessible name when the switch has no visible label text of its own
+   */
+  ariaLabel?: string;
+  /**
    * Whether the switch is disabled
    */
   disabled?: boolean;
@@ -38,6 +42,7 @@ interface AltSwitchProps {
 const props = withDefaults(defineProps<AltSwitchProps>(), {
   modelValue: false,
   label: "",
+  ariaLabel: "",
   disabled: false,
 });
 
@@ -112,7 +117,6 @@ function setHovered(value: boolean): void {
       :data-state="switchState"
       :data-checked="resolvedChecked || undefined"
       :data-disabled="props.disabled || undefined"
-      :aria-checked="resolvedChecked"
       :data-focus-visible="isFocusVisible || undefined"
       :data-hover="isHovered || undefined"
     >
@@ -132,6 +136,7 @@ function setHovered(value: boolean): void {
       role="switch"
       :checked="resolvedChecked"
       :disabled="props.disabled"
+      :aria-label="props.ariaLabel || props.label || undefined"
       :aria-checked="resolvedChecked"
       @change="handleChange"
       @focus="handleFocus"
