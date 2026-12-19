@@ -5,6 +5,8 @@
  * Primitive colors (brand, gray scale) are in colors.css.
  */
 :root[data-theme="dark"] {
+  color-scheme: dark;
+
   /* Text Colors - inverted for dark theme.
      Emphasis falls by shade; all three levels stay AA on surface-1..3. */
   --alt-c-text-1: var(--alt-c-gray-50);
@@ -40,22 +42,9 @@
   --alt-c-border-control: #8fa3bb;
 
   /*
-   * Brand shade inversion for dark backgrounds.
-   * In light theme -50/-100 are light pastels; here we swap them
-   * to very dark tinted shades so widgets/cards stay dark.
+   * Shared brand-2/3 dark ramps. Brand-1 ramps live in each brand's
+   * tokens.css so white-label brands keep their own hue in dark theme.
    */
-  --alt-c-brand-1-50: #0a1120;
-  --alt-c-brand-1-100: #0e1a33;
-  --alt-c-brand-1-200: #13254d;
-  --alt-c-brand-1-300: #1a3568;
-  --alt-c-brand-1-400: #2a5090;
-  --alt-c-brand-1-500: #3b82f6;
-  --alt-c-brand-1-600: #5a9af8;
-  --alt-c-brand-1-700: #7ab2fa;
-  --alt-c-brand-1-800: #a0c9fc;
-  --alt-c-brand-1-900: #c8e0fd;
-  --alt-c-brand-1-950: #e4f0fe;
-
   --alt-c-brand-2-50: #081412;
   --alt-c-brand-2-100: #0c1f1c;
   --alt-c-brand-2-200: #112e2a;

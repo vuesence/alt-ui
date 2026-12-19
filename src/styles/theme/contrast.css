@@ -6,6 +6,8 @@
  * Based on WCAG AAA contrast requirements.
  */
 :root[data-theme="contrast"] {
+  color-scheme: dark;
+
   /* Base Colors */
   --alt-c-white: #ffffff;
   --alt-c-black: #000000;
@@ -22,20 +24,7 @@
   --alt-c-surface-4: #333333;
   --alt-c-surface-5: #3d3d3d;
 
-  /* Brand 1: Blue - vivid for contrast on dark */
-  --alt-c-brand-1: #6cb4ff;
-  --alt-c-brand-1-50: #0d1b2a;
-  --alt-c-brand-1-100: #132d4a;
-  --alt-c-brand-1-200: #1a4070;
-  --alt-c-brand-1-300: #2563a8;
-  --alt-c-brand-1-400: #4a90e0;
-  --alt-c-brand-1-500: #6cb4ff;
-  --alt-c-brand-1-600: #8ac4ff;
-  --alt-c-brand-1-700: #a8d4ff;
-  --alt-c-brand-1-800: #c6e4ff;
-  --alt-c-brand-1-900: #e4f2ff;
-  --alt-c-brand-1-950: #f2f9ff;
-
+  /* Brand-1 ramps and solid buttons live in each brand tokens.css. */
   /* Brand 2: Teal - vivid for contrast */
   --alt-c-brand-2: #2dd4bf;
   --alt-c-brand-2-50: #081a17;
@@ -81,9 +70,6 @@
    * Solid button backgrounds - dark shades so white labels stay AA.
    * The vivid brand/functional colors above are for text on dark.
    */
-  --alt-c-brand-1-solid: #2563eb;
-  --alt-c-brand-1-solid-hover: #1d4ed8;
-  --alt-c-brand-1-solid-active: #1e40af;
   --alt-c-brand-2-solid: #0f766e;
   --alt-c-brand-2-solid-hover: #115e59;
   --alt-c-brand-2-solid-active: #134e4a;
@@ -171,5 +157,5 @@
 
   /* Alpha Colors */
   --alt-c-gray-alpha: rgba(200, 200, 200, 0.14);
-  --alt-c-brand-alpha: rgba(108, 180, 255, 0.14);
+  --alt-c-brand-alpha: color-mix(in srgb, var(--alt-c-brand-1-500) 14%, transparent);
 }

@@ -5,6 +5,8 @@
  * Primitive colors (brand, gray scale) are in colors.css.
  */
 :root[data-theme="light"] {
+  color-scheme: light;
+
   /* Text Colors - semantic mapping for light theme.
      Emphasis must fall from 1 to 3; gray-500 is the AA floor on white, so
      secondary text is taken one step darker to stay distinguishable. */
