@@ -236,14 +236,45 @@ function resolveToken(name, declarations, seen = new Set()) {
   return hexMatch ? hexMatch[0] : null;
 }
 
-function buildTheme(themeFile) {
-  return merge(parseDeclarations(read("tokens/colors.css")), parseDeclarations(read(themeFile)));
+/**
+ * Brand-1 ramps live in the consuming brand's tokens.css (so white-label
+ * brands keep their hue in dark/contrast themes). The standalone gate checks
+ * against the default blue ramp so a missing brand override is still visible.
+ */
+const DEFAULT_BRAND_RAMPS = {
+  dark: {
+    "--alt-c-brand-1-300": "#1a3568",
+    "--alt-c-brand-1-400": "#2a5090",
+    "--alt-c-brand-1-600": "#5a9af8",
+    "--alt-c-brand-1-700": "#7ab2fa",
+    "--alt-c-brand-1-800": "#a0c9fc",
+  },
+  contrast: {
+    "--alt-c-brand-1-300": "#2563a8",
+    "--alt-c-brand-1-400": "#4a90e0",
+    "--alt-c-brand-1-500": "#6cb4ff",
+    "--alt-c-brand-1-600": "#8ac4ff",
+    "--alt-c-brand-1-700": "#a8d4ff",
+    "--alt-c-brand-1-800": "#c6e4ff",
+    "--alt-c-brand-1-solid": "#2563eb",
+    "--alt-c-brand-1-solid-hover": "#1d4ed8",
+    "--alt-c-brand-1-solid-active": "#1e40af",
+  },
+};
+
+function buildTheme(themeName, themeFile) {
+  const fallback = new Map(Object.entries(DEFAULT_BRAND_RAMPS[themeName] ?? {}));
+  return merge(
+    parseDeclarations(read("tokens/colors.css")),
+    fallback,
+    parseDeclarations(read(themeFile)),
+  );
 }
 
 const themes = {
-  light: buildTheme("theme/light.css"),
-  dark: buildTheme("theme/dark.css"),
-  contrast: buildTheme("theme/contrast.css"),
+  light: buildTheme("light", "theme/light.css"),
+  dark: buildTheme("dark", "theme/dark.css"),
+  contrast: buildTheme("contrast", "theme/contrast.css"),
 };
 
 let failures = 0;
