@@ -209,7 +209,7 @@ function setHoveredValue(value: string | null): void {
 .radioGroup__itemControl {
   width: 16px;
   height: 16px;
-  border: 2px solid var(--alt-c-border);
+  border: 2px solid var(--alt-c-border-control);
   border-radius: var(--alt-radius-full);
   background-color: var(--alt-c-surface-1);
   transition:

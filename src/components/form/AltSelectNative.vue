@@ -107,21 +107,22 @@ const selectedValue = computed({
 
   label {
     color: var(--alt-c-text-2);
-    font-size: var(--alt-font-size-1);
-    margin-bottom: var(--alt-space-2);
+    font-size: var(--alt-font-size-00);
+    font-weight: var(--alt-font-weight-medium);
   }
 
   select {
     width: 100%;
+    min-height: 40px;
     appearance: base-select;
     display: flex;
     align-items: center;
-    padding: var(--alt-space-3);
-    border: 1px solid var(--alt-c-border);
-    border-radius: var(--alt-radius-base);
+    padding: var(--alt-space-2) var(--alt-space-3);
+    border: 1px solid var(--alt-c-border-control);
+    border-radius: var(--alt-radius-lg);
     background: var(--alt-c-surface-1);
     color: var(--alt-c-text-1);
-    font-size: var(--alt-font-size-2);
+    font-size: var(--alt-font-size-1);
     cursor: pointer;
     transition: var(--alt-transition-colors);
 
@@ -135,53 +136,59 @@ const selectedValue = computed({
       box-shadow: var(--alt-focus-ring);
       background: var(--alt-c-surface-1);
     }
+
+    @media (max-width: 600px) {
+      min-height: 44px;
+    }
   }
 
   /* Selected value display */
-  select {
-    &::after {
-      content: none;
-    }
+  select::after {
+    content: none;
   }
 }
 
-/* Picker (dropdown) styling */
+/* Picker (dropdown) styling — follows theme tokens in light/dark/contrast. */
 select::picker(select) {
-  border: none;
-  border-radius: 0.25rem;
-  background: #ffffff;
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  border: 1px solid var(--alt-c-border);
+  border-radius: var(--alt-radius-lg);
+  background: var(--alt-c-surface-1);
+  color: var(--alt-c-text-1);
+  box-shadow: var(--alt-shadow-4);
   margin-top: 2px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 250ms, transform 250ms;
 }
 
 /* Options styling */
 select option {
-  padding: 0.75rem 1rem;
-  font-size: var(--alt-font-size-2);
-  background: #ffffff;
-  color: #475569;
+  padding: var(--alt-space-3) var(--alt-space-4);
+  font-size: var(--alt-font-size-1);
+  background: var(--alt-c-surface-1);
+  color: var(--alt-c-text-1);
   cursor: pointer;
   transition: background-color 250ms ease-in-out, color 250ms ease-in-out;
 
   &:hover {
-    background: #f8fafc;
+    background: var(--alt-c-surface-2);
   }
 
   &:checked {
     font-weight: bold;
-    /* background: #dbeafe; */
-    /* color: #1d4ed8; */
+    background: var(--alt-c-brand-soft);
+    color: var(--alt-c-brand-text);
   }
 
   &:disabled {
-    color: #94a3b8;
+    color: var(--alt-c-text-3);
     cursor: not-allowed;
   }
 }
 
 /* Picker icon styling */
 select::picker-icon {
-  color: #94a3b8;
+  color: var(--alt-c-text-3);
   margin-left: auto;
   transition: transform 250ms;
 }
@@ -198,12 +205,5 @@ select:open::picker-icon {
     color: var(--alt-c-text-3);
     cursor: not-allowed;
   }
-}
-
-/* Animation for picker */
-select::picker(select) {
-  opacity: 0;
-  transform: translateY(-10px);
-  transition: opacity 250ms, transform 250ms;
 }
 </style>

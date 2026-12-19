@@ -153,7 +153,7 @@
    * Dedicated tokens for iconography
    * Default is brand-1 for consistency
    * ============================================ */
-  --alt-c-icon-default: var(--alt-c-brand-1-500);
+  --alt-c-icon-default: currentColor; /* icons inherit text colour; brand only via variant */
   --alt-c-icon-muted: var(--alt-c-gray-400);
   --alt-c-icon-brand: var(--alt-c-brand-1-500);
   --alt-c-icon-secondary: var(--alt-c-brand-2-500);

@@ -1,48 +1,19 @@
 :root {
-  /* Breakpoints */
-  --alt-bp-sm: 640px;
-  --alt-bp-md: 768px;
-  --alt-bp-lg: 1024px;
-  --alt-bp-xl: 1280px;
-  --alt-bp-2xl: 1536px;
+  /* Canonical app shell breakpoints (single source, mirrored in SCREEN_BREAKPOINTS).
+   * mobile <= 600, tablet 601-850, notebook 851-1199, desktop >= 1200;
+   * 1024px is intentionally "notebook".
+   */
+  --alt-bp-mobile: 600px;
+  --alt-bp-tablet: 850px;
+  --alt-bp-notebook: 1199px;
+  --alt-bp-desktop: 1200px;
+
+  /* Readable content widths per layout mode */
+  --alt-content-max-tablet: 1024px;
+  --alt-content-max-notebook: 1280px;
+  --alt-container-max: 100%;
 }
 
-/* Small devices (640px and up) */
-@media (min-width: 640px) {
-  :root {
-    --alt-container-max: var(--alt-bp-sm);
-  }
-}
-
-/* Medium devices (768px and up) */
-@media (min-width: 768px) {
-  :root {
-    --alt-container-max: var(--alt-bp-md);
-  }
-}
-
-/* Large devices (1024px and up) */
-@media (min-width: 1024px) {
-  :root {
-    --alt-container-max: var(--alt-bp-lg);
-  }
-}
-
-/* Extra large devices (1280px and up) */
-@media (min-width: 1280px) {
-  :root {
-    --alt-container-max: var(--alt-bp-xl);
-  }
-}
-
-/* 2XL devices (1536px and up) */
-@media (min-width: 1536px) {
-  :root {
-    --alt-container-max: var(--alt-bp-2xl);
-  }
-}
-
-/* Utility classes for responsive design */
 .container {
   width: 100%;
   margin-left: auto;
@@ -52,14 +23,10 @@
   max-width: var(--alt-container-max, 100%);
 }
 
-/* Hide elements based on breakpoint */
-@media (max-width: 639px) { .hidden-sm-down { display: none !important; } }
-@media (min-width: 640px) { .hidden-sm-up { display: none !important; } }
-@media (max-width: 767px) { .hidden-md-down { display: none !important; } }
-@media (min-width: 768px) { .hidden-md-up { display: none !important; } }
-@media (max-width: 1023px) { .hidden-lg-down { display: none !important; } }
-@media (min-width: 1024px) { .hidden-lg-up { display: none !important; } }
-@media (max-width: 1279px) { .hidden-xl-down { display: none !important; } }
-@media (min-width: 1280px) { .hidden-xl-up { display: none !important; } }
-@media (max-width: 1535px) { .hidden-2xl-down { display: none !important; } }
-@media (min-width: 1536px) { .hidden-2xl-up { display: none !important; } } 
+/* Hide elements based on the canonical breakpoint table */
+@media (max-width: 600px) { .hidden-mobile-down { display: none !important; } }
+@media (min-width: 601px) { .hidden-tablet-up { display: none !important; } }
+@media (max-width: 850px) { .hidden-tablet-down { display: none !important; } }
+@media (min-width: 851px) { .hidden-notebook-up { display: none !important; } }
+@media (max-width: 1199px) { .hidden-notebook-down { display: none !important; } }
+@media (min-width: 1200px) { .hidden-desktop-up { display: none !important; } }

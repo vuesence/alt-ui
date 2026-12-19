@@ -196,9 +196,9 @@ function click(event: MouseEvent) {
   cursor: pointer;
   user-select: none;
   background-color: var(--alt-c-surface-2);
-  border: 1px solid var(--alt-c-border);
+  border: 1px solid var(--alt-c-border-control);
   box-shadow: var(--alt-shadow-1);
-  border-radius: var(--alt-radius-md);
+  border-radius: var(--alt-radius-lg);
   width: fit-content;
   transition:
     color var(--alt-duration-fast) var(--alt-ease-in-out),
@@ -340,7 +340,7 @@ function click(event: MouseEvent) {
  * ============================================ */
 .base-button.secondary {
   background-color: var(--alt-c-surface-2);
-  border-color: var(--alt-c-border);
+  border-color: var(--alt-c-border-control);
   color: var(--alt-c-text-2);
 }
 

@@ -32,12 +32,24 @@ const props = withDefaults(
     isEditable?: boolean;
     isLoading?: boolean;
     emptyStateMessage?: string;
+    /** Table caption (rendered screen-reader-only unless captionVisible is true). */
+    caption?: string;
+    captionVisible?: boolean;
+    /** Accessible name for the scrollable table region (falls back to caption). */
+    tableLabel?: string;
   }>(),
   {
     isEditable: false,
     isLoading: false,
     emptyStateMessage: "No data available",
+    caption: "",
+    captionVisible: false,
+    tableLabel: "",
   },
+);
+
+const resolvedTableLabel = computed(
+  () => props.tableLabel || props.caption || ""
 );
 
 const emit = defineEmits<TableEmits>();
@@ -94,14 +106,27 @@ function handleCellPaste(
 </script>
 
 <template>
-  <div class="base-table-wrapper">
+  <div
+    class="base-table-wrapper"
+    :role="resolvedTableLabel ? 'region' : undefined"
+    :tabindex="resolvedTableLabel ? 0 : undefined"
+    :aria-label="resolvedTableLabel || undefined"
+  >
     <!-- Table with data -->
     <table v-if="hasTableData" class="base-table">
+      <caption
+        v-if="props.caption"
+        class="table-caption"
+        :class="{ 'table-caption--sr-only': !props.captionVisible }"
+      >
+        {{ props.caption }}
+      </caption>
       <thead>
         <tr>
           <th
             v-for="column in columns"
             :key="column.key"
+            scope="col"
             :class="[
               `text-${column.align || 'left'}`,
               { 'is-sortable': column.sortable },
@@ -131,6 +156,7 @@ function handleCellPaste(
           <td
             v-for="column in columns"
             :key="column.key"
+            :data-label="column.label || undefined"
             :class="[
               `text-${column.align || 'left'}`,
               column.class,
@@ -179,13 +205,30 @@ function handleCellPaste(
   }
   overflow-x: auto;
   width: 100%;
-  max-width: 90vw;
+  max-width: 100%;
   border-radius: var(--alt-radius-lg);
   background-color: var(--alt-c-surface-1);
   box-shadow: var(--alt-shadow-3);
   .hover-card-content & {
     font-size: calc(var(--alt-font-size-0) * var(--alt-spacing-scale));
   }
+
+  &:focus-visible {
+    outline: var(--alt-focus-outline);
+    outline-offset: var(--alt-focus-ring-offset);
+  }
+}
+
+.table-caption--sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .base-table {
@@ -219,6 +262,9 @@ function handleCellPaste(
 }
 
 .base-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   padding: calc(var(--alt-space-3) * var(--alt-spacing-scale));
   background-color: var(--alt-c-surface-1);
   color: var(--alt-c-text-1);

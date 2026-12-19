@@ -173,8 +173,9 @@ defineOptions({ inheritAttrs: false });
 }
 
 .input-label {
-  font-size: var(--alt-font-size-0);
-  color: var(--alt-c-text-3);
+  font-size: var(--alt-font-size-00);
+  color: var(--alt-c-text-2);
+  font-weight: var(--alt-font-weight-medium);
 }
 
 .required {
@@ -184,16 +185,17 @@ defineOptions({ inheritAttrs: false });
 
 .input-error {
   margin: 0;
-  font-size: var(--alt-font-size-0);
+  font-size: var(--alt-font-size-000);
   color: var(--alt-c-danger);
 }
 
 .base-input {
   width: 100%;
+  min-height: 40px;
   padding: var(--alt-space-2) var(--alt-space-3);
   font-size: var(--alt-font-size-1);
-  border: 1px solid var(--alt-c-border);
-  border-radius: var(--alt-radius-base);
+  border: 1px solid var(--alt-c-border-control);
+  border-radius: var(--alt-radius-lg);
   background-color: var(--alt-c-surface-1);
   color: var(--alt-c-text-1);
   transition: var(--alt-transition-all);
@@ -253,6 +255,12 @@ defineOptions({ inheritAttrs: false });
   &:hover {
     background-color: var(--alt-c-surface-2);
     color: var(--alt-c-icon-default);
+  }
+}
+
+@media (max-width: 600px) {
+  .base-input {
+    min-height: 44px;
   }
 }
 </style>

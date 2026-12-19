@@ -197,8 +197,8 @@ function handleBlur(): void {
   height: 18px;
   min-width: 18px;
   min-height: 18px;
-  border: 1px solid var(--alt-c-border);
-  border-radius: var(--alt-radius-sm);
+  border: 1px solid var(--alt-c-border-control);
+  border-radius: var(--alt-radius-base);
   background-color: var(--alt-c-surface-2);
   transition:
     background-color var(--alt-transition-colors),

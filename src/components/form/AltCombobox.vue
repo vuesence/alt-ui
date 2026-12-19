@@ -335,6 +335,7 @@ onBeforeUnmount(() => {
 .alt-combobox-label {
   display: block;
   margin-bottom: var(--alt-space-2);
+  font-size: var(--alt-font-size-00);
   font-weight: var(--alt-font-weight-medium);
   color: var(--alt-c-text-2);
 }
@@ -343,8 +344,8 @@ onBeforeUnmount(() => {
   display: flex;
   width: 100%;
   min-height: 40px;
-  border: 1px solid var(--alt-c-border);
-  border-radius: var(--alt-radius-base);
+  border: 1px solid var(--alt-c-border-control);
+  border-radius: var(--alt-radius-lg);
   background: var(--alt-c-surface-1);
   transition:
     border-color var(--alt-duration-fast) var(--alt-ease-in-out),
@@ -360,7 +361,7 @@ onBeforeUnmount(() => {
 .alt-combobox-input {
   flex: 1;
   min-width: 0;
-  height: 38px;
+  height: 40px;
   padding: 0 var(--alt-space-3);
   border: none;
   background: transparent;

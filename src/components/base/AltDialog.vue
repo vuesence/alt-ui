@@ -107,7 +107,7 @@ defineExpose({ show, close });
 dialog {
   padding: 0;
   color: var(--alt-c-text-1);
-  border: 3px solid var(--alt-c-border);
+  border: 1px solid var(--alt-c-border);
   background-color: var(--alt-c-surface-1);
   opacity: 0;
   /* transform: scaleY(0.8); */
@@ -129,7 +129,7 @@ dialog {
   &[open] {
     opacity: 1;
     transform: translate(-50%, -50%) scaleY(1);
-    border-radius: var(--alt-radius-md);
+    border-radius: var(--alt-radius-2xl);
   }
 }
 
@@ -140,7 +140,7 @@ dialog {
   dialog[open] {
     opacity: 0;
     /* transform: translate(-50%, -50%) scaleY(0.8); */
-    border-radius: var(--alt-radius-md);
+    border-radius: var(--alt-radius-2xl);
   }
 }
 

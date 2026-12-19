@@ -309,7 +309,7 @@ defineExpose({ show, close });
     margin-right: auto;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 850px) {
     max-width: 100% !important;
   }
 }
@@ -342,7 +342,7 @@ defineExpose({ show, close });
   gap: var(--alt-space-3, 12px);
   flex-shrink: 0;
 
-  @media (max-width: 768px) {
+  @media (max-width: 850px) {
     padding: var(--alt-space-3, 12px) var(--alt-space-4, 16px);
   }
 }
@@ -414,7 +414,7 @@ defineExpose({ show, close });
   width: 80px;
   flex-shrink: 0;
 
-  @media (max-width: 768px) {
+  @media (max-width: 850px) {
     display: none;
   }
 }
@@ -424,7 +424,7 @@ defineExpose({ show, close });
   overflow-y: auto;
   padding: var(--alt-space-5, 20px);
 
-  @media (max-width: 768px) {
+  @media (max-width: 850px) {
     padding: var(--alt-space-4, 16px);
   }
 }
@@ -436,7 +436,7 @@ defineExpose({ show, close });
   justify-content: flex-end;
   flex-shrink: 0;
 
-  @media (max-width: 768px) {
+  @media (max-width: 850px) {
     padding: var(--alt-space-3, 12px) var(--alt-space-4, 16px);
   }
 }

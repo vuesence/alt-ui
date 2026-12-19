@@ -17,6 +17,9 @@ import "./base/reset.css";
 import "./base/badge.css";
 import "./base/theme-switch.css";
 
+// Responsive breakpoint tokens/utilities
+import "./responsive/breakpoints.css";
+
 // Import utilities and general styles
 import "./markdown.css";
 import "./utilities.css";

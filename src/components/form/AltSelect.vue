@@ -197,7 +197,8 @@ function handleChange(event: Event): void {
 
   .alt-select__label {
     color: var(--alt-c-text-2);
-    font-size: var(--alt-font-size-1);
+    font-size: var(--alt-font-size-00);
+    font-weight: var(--alt-font-weight-medium);
   }
 }
 
@@ -208,14 +209,15 @@ function handleChange(event: Event): void {
 .alt-select__trigger {
   appearance: none;
   width: 100%;
+  min-height: 40px;
   display: block;
-  padding: var(--alt-space-3);
+  padding: var(--alt-space-2) var(--alt-space-3);
   padding-right: calc(var(--alt-space-7) + var(--alt-space-2));
-  border: 1px solid var(--alt-c-border);
-  border-radius: var(--alt-radius-base);
+  border: 1px solid var(--alt-c-border-control);
+  border-radius: var(--alt-radius-lg);
   background: var(--alt-c-surface-1);
   color: var(--alt-c-text-1);
-  font-size: var(--alt-font-size-2);
+  font-size: var(--alt-font-size-1);
   cursor: pointer;
   opacity: 0.96;
   transition:
@@ -281,5 +283,11 @@ function handleChange(event: Event): void {
 .alt-select--disabled .alt-select__indicator {
   color: var(--alt-c-text-3);
   opacity: 0.6;
+}
+
+@media (max-width: 600px) {
+  .alt-select__trigger {
+    min-height: 44px;
+  }
 }
 </style>
