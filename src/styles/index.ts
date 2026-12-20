@@ -14,6 +14,7 @@ import "./theme/system.css";
 import "./base/fonts.css";
 import "./base/animations.css";
 import "./base/reset.css";
+import "./base/text-roles.css";
 import "./base/badge.css";
 import "./base/theme-switch.css";
 

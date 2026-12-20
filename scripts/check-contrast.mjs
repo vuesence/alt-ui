@@ -38,22 +38,36 @@ const AA_LARGE = 3;
  * [label, fgToken, bgToken, minRatio]
  */
 const PAIRS = [
-  // Body text on content surfaces
+  // Body text on content surfaces (text-{1,2,3} x surface-{1,2,3})
   ["text-1 on surface-1", "--alt-c-text-1", "--alt-c-surface-1", AA_NORMAL],
+  ["text-1 on surface-2", "--alt-c-text-1", "--alt-c-surface-2", AA_NORMAL],
+  ["text-1 on surface-3", "--alt-c-text-1", "--alt-c-surface-3", AA_NORMAL],
   ["text-2 on surface-1", "--alt-c-text-2", "--alt-c-surface-1", AA_NORMAL],
-  ["text-3 on surface-1", "--alt-c-text-3", "--alt-c-surface-1", AA_NORMAL],
   ["text-2 on surface-2", "--alt-c-text-2", "--alt-c-surface-2", AA_NORMAL],
+  ["text-2 on surface-3", "--alt-c-text-2", "--alt-c-surface-3", AA_NORMAL],
+  ["text-3 on surface-1", "--alt-c-text-3", "--alt-c-surface-1", AA_NORMAL],
   ["text-3 on surface-2", "--alt-c-text-3", "--alt-c-surface-2", AA_NORMAL],
+  ["text-3 on surface-3", "--alt-c-text-3", "--alt-c-surface-3", AA_NORMAL],
 
   // Outline button labels on surface-1
-  ["primary outline label", "--alt-c-brand-1-600", "--alt-c-surface-1", AA_NORMAL],
+  [
+    "primary outline label",
+    "--alt-c-brand-1-600",
+    "--alt-c-surface-1",
+    AA_NORMAL,
+  ],
   [
     "secondary-brand outline label",
     "--alt-c-brand-2-700",
     "--alt-c-surface-1",
     AA_NORMAL,
   ],
-  ["accent outline label", "--alt-c-brand-3-600", "--alt-c-surface-1", AA_NORMAL],
+  [
+    "accent outline label",
+    "--alt-c-brand-3-600",
+    "--alt-c-surface-1",
+    AA_NORMAL,
+  ],
 
   // Functional status text on surface-1
   ["success text", "--alt-c-success", "--alt-c-surface-1", AA_NORMAL],
@@ -63,7 +77,12 @@ const PAIRS = [
   ["attention text", "--alt-c-attention", "--alt-c-surface-1", AA_NORMAL],
 
   // White labels on solid (filled) button backgrounds
-  ["white on primary solid", "--alt-c-white", "--alt-c-brand-1-solid", AA_NORMAL],
+  [
+    "white on primary solid",
+    "--alt-c-white",
+    "--alt-c-brand-1-solid",
+    AA_NORMAL,
+  ],
   [
     "white on primary solid hover",
     "--alt-c-white",
@@ -94,7 +113,12 @@ const PAIRS = [
     "--alt-c-brand-2-solid-active",
     AA_NORMAL,
   ],
-  ["white on accent solid", "--alt-c-white", "--alt-c-brand-3-solid", AA_NORMAL],
+  [
+    "white on accent solid",
+    "--alt-c-white",
+    "--alt-c-brand-3-solid",
+    AA_NORMAL,
+  ],
   [
     "white on accent solid hover",
     "--alt-c-white",
@@ -107,8 +131,18 @@ const PAIRS = [
     "--alt-c-brand-3-solid-active",
     AA_NORMAL,
   ],
-  ["white on success solid", "--alt-c-white", "--alt-c-success-solid", AA_NORMAL],
-  ["white on warning solid", "--alt-c-white", "--alt-c-warning-solid", AA_NORMAL],
+  [
+    "white on success solid",
+    "--alt-c-white",
+    "--alt-c-success-solid",
+    AA_NORMAL,
+  ],
+  [
+    "white on warning solid",
+    "--alt-c-white",
+    "--alt-c-warning-solid",
+    AA_NORMAL,
+  ],
   ["white on danger solid", "--alt-c-white", "--alt-c-danger-solid", AA_NORMAL],
   ["white on info solid", "--alt-c-white", "--alt-c-info-solid", AA_NORMAL],
   [
@@ -189,20 +223,10 @@ function findRuleBody(source, selector) {
 /**
  * Owner-approved exceptions, keyed by `${theme}:${label}`.
  *
- * Tertiary text in the dark theme is deliberately dimmer than AA-normal; it
- * still has to clear AA for large text (3:1). The override is printed in the
- * report so the ratio stays visible instead of being hidden.
+ * No active overrides: dark text-3 now passes AA-normal on surface-1..3 and
+ * light/contrast pairs are checked at AA-normal directly.
  */
-const AA_OVERRIDES = new Map([
-  [
-    "dark:text-3 on surface-1",
-    { minRatio: AA_LARGE, reason: "dim tertiary by owner choice" },
-  ],
-  [
-    "dark:text-3 on surface-2",
-    { minRatio: AA_LARGE, reason: "dim tertiary by owner choice" },
-  ],
-]);
+const AA_OVERRIDES = new Map();
 
 function read(relativePath) {
   return readFileSync(resolve(stylesDir, relativePath), "utf8");
@@ -313,11 +337,13 @@ const DEFAULT_BRAND_RAMPS = {
 };
 
 function buildTheme(themeName, themeFile) {
-  const fallback = new Map(Object.entries(DEFAULT_BRAND_RAMPS[themeName] ?? {}));
+  const fallback = new Map(
+    Object.entries(DEFAULT_BRAND_RAMPS[themeName] ?? {})
+  );
   return merge(
     parseDeclarations(read("tokens/colors.css")),
     fallback,
-    parseDeclarations(read(themeFile)),
+    parseDeclarations(read(themeFile))
   );
 }
 
@@ -337,7 +363,7 @@ for (const [themeName, declarations] of Object.entries(themes)) {
   line(`\n${themeName.toUpperCase()}`);
   line("-".repeat(74));
   line(
-    `${"pair".padEnd(34)}${"fg".padEnd(10)}${"bg".padEnd(10)}${"ratio".padEnd(8)}result`,
+    `${"pair".padEnd(34)}${"fg".padEnd(10)}${"bg".padEnd(10)}${"ratio".padEnd(8)}result`
   );
 
   for (const [label, fgToken, bgToken, requiredMin] of PAIRS) {
@@ -347,7 +373,7 @@ for (const [themeName, declarations] of Object.entries(themes)) {
     if (!fg || !bg) {
       failures += 1;
       line(
-        `${label.padEnd(34)}${(fg ?? "?").padEnd(10)}${(bg ?? "?").padEnd(10)}${"—".padEnd(8)}MISSING TOKEN`,
+        `${label.padEnd(34)}${(fg ?? "?").padEnd(10)}${(bg ?? "?").padEnd(10)}${"—".padEnd(8)}MISSING TOKEN`
       );
       continue;
     }
@@ -365,7 +391,49 @@ for (const [themeName, declarations] of Object.entries(themes)) {
         : "PASS"
       : `FAIL (min ${min})`;
     line(
-      `${label.padEnd(34)}${fg.padEnd(10)}${bg.padEnd(10)}${ratio.toFixed(2).padEnd(8)}${verdict}`,
+      `${label.padEnd(34)}${fg.padEnd(10)}${bg.padEnd(10)}${ratio.toFixed(2).padEnd(8)}${verdict}`
+    );
+  }
+}
+
+// system-dark is a known pre-existing baseline (U4): the dark branch of the
+// system theme uses gray-500 for text-3 and needs a palette decision. Print
+// its ratios so the gap stays visible, but do not count it as pass/fail.
+const systemCss = read("theme/system.css");
+const systemDarkStart = systemCss.indexOf(
+  "@media (prefers-color-scheme: dark)"
+);
+const systemContrastStart = systemCss.indexOf(
+  "@media (prefers-contrast: more)"
+);
+const systemDarkBlock =
+  systemDarkStart === -1
+    ? ""
+    : systemCss.slice(
+        systemDarkStart,
+        systemContrastStart === -1 ? undefined : systemContrastStart
+      );
+const systemDarkDeclarations = merge(
+  parseDeclarations(read("tokens/colors.css")),
+  parseDeclarations(systemDarkBlock)
+);
+
+line("\nSYSTEM-DARK (known baseline, U4 — not a pass/fail)");
+line("-".repeat(74));
+for (const level of ["1", "2", "3"]) {
+  const fg = resolveToken(`--alt-c-text-${level}`, systemDarkDeclarations);
+  for (const surface of ["1", "2", "3"]) {
+    const bg = resolveToken(
+      `--alt-c-surface-${surface}`,
+      systemDarkDeclarations
+    );
+    const ratio = fg && bg ? contrastRatio(fg, bg) : null;
+    line(
+      `text-${level} on surface-${surface}`.padEnd(34) +
+        `${fg ?? "?"}`.padEnd(10) +
+        `${bg ?? "?"}`.padEnd(10) +
+        `${ratio === null ? "—" : ratio.toFixed(2)}:1`.padEnd(8) +
+        "BASELINE (U4)"
     );
   }
 }
@@ -393,15 +461,15 @@ for (const check of COMPONENT_RULES) {
     for (const [property, expected] of Object.entries(rule.declarations)) {
       const declarationMatch = body?.match(
         new RegExp(
-          `${property.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*:\\s*([^;]+);`,
-        ),
+          `${property.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*:\\s*([^;]+);`
+        )
       );
       const actual = declarationMatch
         ? normalizeCss(declarationMatch[1])
         : null;
       if (actual !== expected) {
         problems.push(
-          `${property}: expected ${expected}, got ${actual ?? "missing"}`,
+          `${property}: expected ${expected}, got ${actual ?? "missing"}`
         );
       }
     }
@@ -429,14 +497,14 @@ for (const [themeName, declarations] of Object.entries(themes)) {
         hex,
         ratio: hex && surface ? contrastRatio(hex, surface) : null,
       };
-    },
+    }
   );
 
   const unresolvable = levels.filter((level) => level.ratio === null);
   if (unresolvable.length > 0) {
     failures += 1;
     line(
-      `FAIL ${themeName}: ${unresolvable.map((level) => level.token).join(", ")} unresolved`,
+      `FAIL ${themeName}: ${unresolvable.map((level) => level.token).join(", ")} unresolved`
     );
     continue;
   }
@@ -448,8 +516,11 @@ for (const [themeName, declarations] of Object.entries(themes)) {
   }
   line(
     `${themeName.padEnd(10)}${levels
-      .map((level) => `${level.token.slice(-1)}=${level.hex} (${level.ratio.toFixed(2)}:1)`)
-      .join("  ")}  ${ordered ? "PASS" : "FAIL (emphasis must fall 1 > 2 > 3)"}`,
+      .map(
+        (level) =>
+          `${level.token.slice(-1)}=${level.hex} (${level.ratio.toFixed(2)}:1)`
+      )
+      .join("  ")}  ${ordered ? "PASS" : "FAIL (emphasis must fall 1 > 2 > 3)"}`
   );
 }
 

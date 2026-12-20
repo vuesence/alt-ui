@@ -17,6 +17,7 @@
   --alt-font-size-4: 1.5rem;    /* 24px */
   --alt-font-size-5: 1.875rem;  /* 30px */
   --alt-font-size-6: 2.25rem;   /* 36px */
+  --alt-font-size-viz-label: 0.625rem; /* 10px — chart micro-label exception only (LIS-836) */
 
   /* Line Height */
   --alt-line-height-0: 1.1;
@@ -36,4 +37,55 @@
   --alt-letter-spacing-tight: -0.025em;
   --alt-letter-spacing-normal: 0;
   --alt-letter-spacing-wide: 0.025em;
-} 
+  --alt-letter-spacing-caps: 0.06em;
+
+  /* Semantic text roles (LIS-836): size, weight, line-height, tracking, case, colour */
+  --alt-text-page-title-size: var(--alt-font-size-3);
+  --alt-text-page-title-weight: var(--alt-font-weight-semibold);
+  --alt-text-page-title-line-height: var(--alt-line-height-1);
+  --alt-text-page-title-tracking: var(--alt-letter-spacing-normal);
+  --alt-text-page-title-transform: none;
+  --alt-text-page-title-color: var(--alt-c-text-1);
+
+  --alt-text-section-title-size: var(--alt-font-size-1);
+  --alt-text-section-title-weight: var(--alt-font-weight-semibold);
+  --alt-text-section-title-line-height: var(--alt-line-height-1);
+  --alt-text-section-title-tracking: var(--alt-letter-spacing-normal);
+  --alt-text-section-title-transform: none;
+  --alt-text-section-title-color: var(--alt-c-text-1);
+
+  --alt-text-card-title-size: var(--alt-font-size-0);
+  --alt-text-card-title-weight: var(--alt-font-weight-semibold);
+  --alt-text-card-title-line-height: var(--alt-line-height-1);
+  --alt-text-card-title-tracking: var(--alt-letter-spacing-normal);
+  --alt-text-card-title-transform: none;
+  --alt-text-card-title-color: var(--alt-c-text-1);
+
+  --alt-text-body-size: var(--alt-font-size-0);
+  --alt-text-body-weight: var(--alt-font-weight-regular);
+  --alt-text-body-line-height: var(--alt-line-height-2);
+  --alt-text-body-tracking: var(--alt-letter-spacing-normal);
+  --alt-text-body-transform: none;
+  --alt-text-body-color: var(--alt-c-text-1);
+
+  --alt-text-secondary-size: var(--alt-font-size-00);
+  --alt-text-secondary-weight: var(--alt-font-weight-regular);
+  --alt-text-secondary-line-height: var(--alt-line-height-2);
+  --alt-text-secondary-tracking: var(--alt-letter-spacing-normal);
+  --alt-text-secondary-transform: none;
+  --alt-text-secondary-color: var(--alt-c-text-2);
+
+  --alt-text-caption-size: var(--alt-font-size-000);
+  --alt-text-caption-weight: var(--alt-font-weight-regular);
+  --alt-text-caption-line-height: var(--alt-line-height-2);
+  --alt-text-caption-tracking: var(--alt-letter-spacing-normal);
+  --alt-text-caption-transform: none;
+  --alt-text-caption-color: var(--alt-c-text-3);
+
+  --alt-text-caps-size: var(--alt-font-size-000);
+  --alt-text-caps-weight: var(--alt-font-weight-semibold);
+  --alt-text-caps-line-height: var(--alt-line-height-1);
+  --alt-text-caps-tracking: var(--alt-letter-spacing-caps);
+  --alt-text-caps-transform: uppercase;
+  --alt-text-caps-color: var(--alt-c-text-3);
+}

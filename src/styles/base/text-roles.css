@@ -1,0 +1,69 @@
+/* Semantic text roles (LIS-836). Keep values token-only; see tokens/typography.css. */
+.alt-text-page-title {
+  font-size: var(--alt-text-page-title-size);
+  font-weight: var(--alt-text-page-title-weight);
+  line-height: var(--alt-text-page-title-line-height);
+  letter-spacing: var(--alt-text-page-title-tracking);
+  text-transform: var(--alt-text-page-title-transform);
+  color: var(--alt-text-page-title-color);
+}
+
+.alt-text-section-title {
+  font-size: var(--alt-text-section-title-size);
+  font-weight: var(--alt-text-section-title-weight);
+  line-height: var(--alt-text-section-title-line-height);
+  letter-spacing: var(--alt-text-section-title-tracking);
+  text-transform: var(--alt-text-section-title-transform);
+  color: var(--alt-text-section-title-color);
+}
+
+.alt-text-card-title {
+  font-size: var(--alt-text-card-title-size);
+  font-weight: var(--alt-text-card-title-weight);
+  line-height: var(--alt-text-card-title-line-height);
+  letter-spacing: var(--alt-text-card-title-tracking);
+  text-transform: var(--alt-text-card-title-transform);
+  color: var(--alt-text-card-title-color);
+}
+
+.alt-text-body {
+  font-size: var(--alt-text-body-size);
+  font-weight: var(--alt-text-body-weight);
+  line-height: var(--alt-text-body-line-height);
+  letter-spacing: var(--alt-text-body-tracking);
+  text-transform: var(--alt-text-body-transform);
+  color: var(--alt-text-body-color);
+}
+
+.alt-text-secondary {
+  font-size: var(--alt-text-secondary-size);
+  font-weight: var(--alt-text-secondary-weight);
+  line-height: var(--alt-text-secondary-line-height);
+  letter-spacing: var(--alt-text-secondary-tracking);
+  text-transform: var(--alt-text-secondary-transform);
+  color: var(--alt-text-secondary-color);
+}
+
+.alt-text-caption {
+  font-size: var(--alt-text-caption-size);
+  font-weight: var(--alt-text-caption-weight);
+  line-height: var(--alt-text-caption-line-height);
+  letter-spacing: var(--alt-text-caption-tracking);
+  text-transform: var(--alt-text-caption-transform);
+  color: var(--alt-text-caption-color);
+}
+
+.alt-text-caps {
+  font-size: var(--alt-text-caps-size);
+  font-weight: var(--alt-text-caps-weight);
+  line-height: var(--alt-text-caps-line-height);
+  letter-spacing: var(--alt-text-caps-tracking);
+  text-transform: var(--alt-text-caps-transform);
+  color: var(--alt-text-caps-color);
+}
+
+/* Arabic has no casing and letter-spacing breaks cursive joining. */
+.alt-text-caps:lang(ar) {
+  letter-spacing: 0;
+  text-transform: none;
+}

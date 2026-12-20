@@ -31,30 +31,36 @@
 
 ## Шкала размеров шрифта
 
-Наша типографическая шкала создает ритм и иерархию:
+Наша типографическая шкала создает ритм и иерархию (корневой размер 100% = 16px):
 
-- `--alt-font-size-0`: 0.75rem (12px) - Самый маленький, для сносок
-- `--alt-font-size-1`: 0.875rem (14px) - Малые метки
-- `--alt-font-size-2`: 1rem (16px) - Основной текст
-- `--alt-font-size-3`: 1.25rem (20px) - Большой основной, малые заголовки
-- `--alt-font-size-4`: 1.5rem (24px) - Заголовки разделов
-- `--alt-font-size-5`: 2rem (32px) - Заголовки страниц
-- `--alt-font-size-6`: 2.5rem (40px) - Героические заголовки
+- `--alt-font-size-000`: 0.75rem (12px) — caption, минимальный размер UI-текста
+- `--alt-font-size-00`: 0.8125rem (13px) — secondary
+- `--alt-font-size-0`: 0.875rem (14px) — body, card title
+- `--alt-font-size-1`: 1rem (16px) — section title, редактируемые поля (без autozoom на iOS)
+- `--alt-font-size-2`: 1.125rem (18px) — крупный акцентный текст
+- `--alt-font-size-3`: 1.25rem (20px) — page title
+- `--alt-font-size-4`: 1.5rem (24px)
+- `--alt-font-size-5`: 1.875rem (30px)
+- `--alt-font-size-6`: 2.25rem (36px)
+
+Исключение для графиков: `--alt-font-size-viz-label` = 0.625rem (10px). Токен разрешён только для геометрически ограниченных подписей внутри графиков (например, `.bar-label` в `IndicatorBar.vue`) и не используется ни одной текстовой ролью; обычный UI-текст не опускается ниже 12px.
 
 ## Толщины шрифта
 
 Толщины создают акцент и структуру:
 
+- `--alt-font-weight-light`: 300 - Тонкий
 - `--alt-font-weight-regular`: 400 - Стандартный текст
 - `--alt-font-weight-medium`: 500 - Легкий акцент
-- `--alt-font-weight-bold`: 700 - Сильный акцент, заголовки
+- `--alt-font-weight-semibold`: 600 - Заголовки и акцентные подписи
+- `--alt-font-weight-bold`: 700 - Сильный акцент
 
 ## Межстрочные интервалы
 
 Межстрочные интервалы обеспечивают оптимальную читаемость текста:
 
-- `--alt-line-height-0`: 1 - Компактный, для заголовков
-- `--alt-line-height-1`: 1.25 - Плотные абзацы
+- `--alt-line-height-0`: 1.1 - Компактный, для заголовков
+- `--alt-line-height-1`: 1.25 - Плотные абзацы, заголовки и caps
 - `--alt-line-height-2`: 1.5 - Стандартный текст
 - `--alt-line-height-3`: 1.75 - Просторные текстовые блоки
 - `--alt-line-height-4`: 2 - Максимальная читаемость
@@ -63,9 +69,33 @@
 
 Точные межбуквенные интервалы улучшают разборчивость:
 
-- `--alt-letter-spacing-tight`: -0.02em - Заголовки
+- `--alt-letter-spacing-tight`: -0.025em - Заголовки
 - `--alt-letter-spacing-normal`: 0 - Основной текст
-- `--alt-letter-spacing-wide`: 0.05em - Прописной текст
+- `--alt-letter-spacing-wide`: 0.025em - Широкий трекинг
+- `--alt-letter-spacing-caps`: 0.06em - Только для роли `.alt-text-caps`
+
+## Семантические текстовые роли (LIS-836)
+
+Роли задают иерархию через размер, вес, line-height, трекинг и регистр, а не только через цвет. Каждая роль объявляет переменные `--alt-text-<role>-{size,weight,line-height,tracking,transform,color}` в `tokens/typography.css` и класс `.alt-text-<role>` в `base/text-roles.css`. Компоненты используют класс в разметке или переменные роли в scoped CSS; смешивать размер одной роли с цветом другой на surface-фоне запрещено.
+
+| Роль | Класс | Размер | Вес | Line-height | Трекинг | Регистр | Цвет | Назначение |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Page title | `.alt-text-page-title` | `-3` 20px | 600 | 1.25 | normal | none | `text-1` | Главный заголовок экрана внутри app shell |
+| Section title | `.alt-text-section-title` | `-1` 16px | 600 | 1.25 | normal | none | `text-1` | Заголовок группы/секции, широкой карточки/панели |
+| Card title | `.alt-text-card-title` | `-0` 14px | 600 | 1.25 | normal | none | `text-1` | Заголовок виджета/карточки/элемента ленты |
+| Body | `.alt-text-body` | `-0` 14px | 400 | 1.5 | normal | none | `text-1` | Основной статический текст, значения списков |
+| Secondary | `.alt-text-secondary` | `-00` 13px | 400 | 1.5 | normal | none | `text-2` | Поясняющее предложение, help, подзаголовок списка |
+| Caption | `.alt-text-caption` | `-000` 12px | 400 | 1.5 | normal | none | `text-3` | Метаданные, время, сноски, счётчики |
+| Caps | `.alt-text-caps` | `-000` 12px | 600 | 1.25 | 0.06em | uppercase | `text-3` | Короткие статические eyebrow/group-подписи |
+
+Правила:
+
+- Соседние роли различаются хотя бы одним структурным свойством (размер, вес, регистр/трекинг), а не только цветом.
+- `.alt-text-caps` — только для коротких статических подписей (≤ ~24 символов в самой длинной локали), не для пользовательских данных, дат, чисел и медицинских значений. Для арабской локали есть guard: `.alt-text-caps:lang(ar) { letter-spacing: 0; text-transform: none; }`.
+- Редактируемые поля (`input`, `textarea`, `select`) не используют размер 14px: минимум `--alt-font-size-1` (16px), иначе iOS Safari делает autozoom. Вес/line-height/цвет при этом как у `body`.
+- На несурфейсных фонах (hover строки, тонированные счётчики, статусные блоки) цвета ролей применяются только после проверки контраста ≥ 4.5:1 на эффективном фоне; иначе используется проверенный существующий AA-токен.
+- Классы ролей не содержат литеральных px/hex и `!important` и ссылаются только на `--alt-*` примитивы и переменные роли.
+- Глобальные блоки `h1..h6` не заменяются ролями: класс роли перекрывает presentation-свойства локально.
 
 ## Рекомендации по типографике
 
@@ -90,6 +120,18 @@
 - Разрешать изменение размера текста без нарушения макета
 
 ## Практические примеры
+
+### Семантические роли
+
+```html
+<h1 class="alt-text-page-title">Page title</h1>
+<h2 class="alt-text-section-title">Section title</h2>
+<h3 class="alt-text-card-title">Card title</h3>
+<p class="alt-text-body">Primary content</p>
+<p class="alt-text-secondary">Supporting note</p>
+<span class="alt-text-caption">2 minutes ago</span>
+<span class="alt-text-caps">Integration access</span>
+```
 
 ### Стили заголовков
 
