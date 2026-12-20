@@ -6,6 +6,9 @@
  * Includes built-in scroll fade effect for mobile overflow.
  *
  * @prop scrollFade - Enable fade hints on scroll edges (default: true)
+ * @prop ariaLabel - Accessible name applied to the inner role="tablist" element
+ * @prop panelId - Optional tabpanel id. When set, each tab gets
+ *   id="${panelId}-tab-${item}" and aria-controls="${panelId}"
  * @slot item - Custom item rendering (receives :item scoped prop)
  *
  * @example
@@ -28,6 +31,14 @@ const props = defineProps({
   scrollFade: {
     type: Boolean,
     default: true,
+  },
+  ariaLabel: {
+    type: String,
+    default: "",
+  },
+  panelId: {
+    type: String,
+    default: "",
   },
 });
 
@@ -217,16 +228,19 @@ onBeforeUnmount(() => {
       :class="{ scrollable: props.scrollFade }"
       role="tablist"
       aria-orientation="horizontal"
+      :aria-label="props.ariaLabel || undefined"
     >
       <button
         v-for="(item, index) in props.items"
         :key="item"
+        :id="props.panelId ? `${props.panelId}-tab-${item}` : undefined"
         :ref="
           (element) => setItemRef(element as HTMLButtonElement | null, item)
         "
         type="button"
         role="tab"
         class="item"
+        :aria-controls="props.panelId || undefined"
         :data-state="selectedValue === item ? 'checked' : 'unchecked'"
         :aria-selected="selectedValue === item"
         :tabindex="selectedValue === item || (selectedValue === '' && index === 0) ? 0 : -1"
