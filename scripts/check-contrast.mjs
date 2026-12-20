@@ -137,6 +137,56 @@ const COMPONENT_WIRING = [
 ];
 
 /**
+ * Rule-scoped wiring: the declarations must live in the selector that owns
+ * the soft-tone chip variant, not merely somewhere in the component file.
+ */
+const COMPONENT_RULES = [
+  {
+    file: "src/components/base/AltChip.vue",
+    rules: [
+      {
+        selector: ".alt-chip.soft.primary",
+        declarations: {
+          "--chip-bg": "var(--alt-c-brand-soft)",
+          "--chip-color": "var(--alt-c-brand-text)",
+        },
+      },
+      {
+        selector: ".alt-chip.soft.success",
+        declarations: {
+          "--chip-bg": "var(--alt-c-success-soft)",
+          "--chip-color":
+            "color-mix(in srgb, var(--alt-c-success) 78%, var(--alt-c-text-1))",
+        },
+      },
+      {
+        selector: ".alt-chip.soft.warning",
+        declarations: {
+          "--chip-bg": "var(--alt-c-warning-soft)",
+          "--chip-color":
+            "color-mix(in srgb, var(--alt-c-warning) 78%, var(--alt-c-text-1))",
+        },
+      },
+    ],
+  },
+];
+
+function normalizeCss(value) {
+  return value
+    .replace(/\s+/g, " ")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .replace(/;\s*$/, "")
+    .trim();
+}
+
+function findRuleBody(source, selector) {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = source.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`));
+  return match ? match[1] : null;
+}
+
+/**
  * Owner-approved exceptions, keyed by `${theme}:${label}`.
  *
  * Tertiary text in the dark theme is deliberately dimmer than AA-normal; it
@@ -330,6 +380,37 @@ for (const check of COMPONENT_WIRING) {
     line(`FAIL ${check.file} is missing: ${missing.join(", ")}`);
   } else {
     line(`PASS ${check.file} uses the AA-safe variant tokens`);
+  }
+}
+
+line("\nCOMPONENT RULES");
+line("-".repeat(74));
+for (const check of COMPONENT_RULES) {
+  const source = readFileSync(resolve(repoRoot, check.file), "utf8");
+  for (const rule of check.rules) {
+    const body = findRuleBody(source, rule.selector);
+    const problems = [];
+    for (const [property, expected] of Object.entries(rule.declarations)) {
+      const declarationMatch = body?.match(
+        new RegExp(
+          `${property.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*:\\s*([^;]+);`,
+        ),
+      );
+      const actual = declarationMatch
+        ? normalizeCss(declarationMatch[1])
+        : null;
+      if (actual !== expected) {
+        problems.push(
+          `${property}: expected ${expected}, got ${actual ?? "missing"}`,
+        );
+      }
+    }
+    if (problems.length > 0) {
+      failures += 1;
+      line(`FAIL ${check.file} ${rule.selector}: ${problems.join("; ")}`);
+    } else {
+      line(`PASS ${check.file} ${rule.selector}`);
+    }
   }
 }
 

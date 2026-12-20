@@ -281,7 +281,7 @@ function handleKeydown(event: KeyboardEvent) {
 
 .alt-chip.soft.primary {
   --chip-bg: var(--alt-c-brand-soft);
-  --chip-color: var(--alt-c-brand-1-600);
+  --chip-color: var(--alt-c-brand-text);
 }
 
 .alt-chip.soft.accent {
@@ -291,12 +291,20 @@ function handleKeydown(event: KeyboardEvent) {
 
 .alt-chip.soft.success {
   --chip-bg: var(--alt-c-success-soft);
-  --chip-color: var(--alt-c-success);
+  --chip-color: color-mix(
+    in srgb,
+    var(--alt-c-success) 78%,
+    var(--alt-c-text-1)
+  );
 }
 
 .alt-chip.soft.warning {
   --chip-bg: var(--alt-c-warning-soft);
-  --chip-color: var(--alt-c-warning);
+  --chip-color: color-mix(
+    in srgb,
+    var(--alt-c-warning) 78%,
+    var(--alt-c-text-1)
+  );
 }
 
 .alt-chip.soft.danger {
