@@ -396,9 +396,9 @@ for (const [themeName, declarations] of Object.entries(themes)) {
   }
 }
 
-// system-dark is a known pre-existing baseline (U4): the dark branch of the
-// system theme uses gray-500 for text-3 and needs a palette decision. Print
-// its ratios so the gap stays visible, but do not count it as pass/fail.
+// system-dark is checked as a real pass/fail gate since LIS-842: its dark
+// branch uses the explicit dark text ramp (text-1..3) and must stay AA on
+// surface-1..3.
 const systemCss = read("theme/system.css");
 const systemDarkStart = systemCss.indexOf(
   "@media (prefers-color-scheme: dark)"
@@ -418,7 +418,7 @@ const systemDarkDeclarations = merge(
   parseDeclarations(systemDarkBlock)
 );
 
-line("\nSYSTEM-DARK (known baseline, U4 — not a pass/fail)");
+line("\nSYSTEM-DARK (pass/fail)");
 line("-".repeat(74));
 for (const level of ["1", "2", "3"]) {
   const fg = resolveToken(`--alt-c-text-${level}`, systemDarkDeclarations);
@@ -428,12 +428,16 @@ for (const level of ["1", "2", "3"]) {
       systemDarkDeclarations
     );
     const ratio = fg && bg ? contrastRatio(fg, bg) : null;
+    const pass = ratio !== null && ratio >= AA_NORMAL;
+    if (!pass) {
+      failures += 1;
+    }
     line(
       `text-${level} on surface-${surface}`.padEnd(34) +
         `${fg ?? "?"}`.padEnd(10) +
         `${bg ?? "?"}`.padEnd(10) +
         `${ratio === null ? "—" : ratio.toFixed(2)}:1`.padEnd(8) +
-        "BASELINE (U4)"
+        (ratio === null ? "MISSING TOKEN" : pass ? "PASS" : `FAIL (min ${AA_NORMAL})`)
     );
   }
 }
